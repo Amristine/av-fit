@@ -6,3 +6,84 @@
 @media(max-width:900px){.container{width:min(100% - 40px,680px)}.nav-links{gap:17px}.hero{grid-template-columns:1fr 1fr;gap:10px;min-height:590px}.hero h1{font-size:65px}.hero-visual{transform:scale(.82);transform-origin:center}.device-back{left:-20px}.phone-wrap{margin-left:105px}.chip-one{right:-15px}.how{gap:45px}.feature-layout{gap:25px}.features,.paths,.pricing{padding-inline:25px}.extras{gap:20px}.tool-cloud{transform:scale(.9)}.pocket{padding:28px}.pocket h2{font-size:36px}}
 @media(max-width:640px){body{font-size:13px}.container{width:calc(100% - 34px)}.announcement{height:25px;font-size:7px;letter-spacing:.8px}.announcement-right{display:none}.nav{height:62px}.brand{font-size:21px}.brand-mark{width:30px;height:30px}.nav-actions{display:none}.mobile-menu{display:flex}.nav-links{display:none;position:absolute;z-index:10;top:87px;left:17px;right:17px;padding:20px;background:#f8faff;border:1.5px solid var(--navy);border-radius:12px;box-shadow:4px 5px 0 #172b4920;flex-direction:column;gap:18px}.nav-links.show{display:flex}.nav-links a{font-size:11px}.hero{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding-top:48px;padding-bottom:35px;min-height:0}.hero h1{font-size:clamp(54px,15vw,78px);margin:18px 0}.hero-lead{font-size:12px;line-height:1.75;max-width:100%}.hero-buttons{gap:15px;flex-wrap:wrap;margin-top:22px}.button{height:44px;padding:0 17px;font-size:9px;gap:10px}.text-link{font-size:8px}.hero-note{margin-top:22px;gap:7px;font-size:7px}.hero-visual{height:420px;transform:none;margin-top:6px;overflow:hidden}.device-back{width:76%;left:-3px;top:55px}.dashboard{padding:10px}.dash-stats b{font-size:17px}.dash-chart{padding:8px}.chart-bars{height:65px}.phone-wrap{width:190px;height:380px;margin-left:110px;border-radius:29px;padding:6px}.phone{border-radius:21px;padding:0 8px}.phone-greeting{margin:8px 0}.phone-greeting b{font-size:13px}.exercise-card{padding:6px;margin-top:7px}.exercise-card>small{margin:4px 0}.set-row>*{padding:4px 2px}.phone-bottom{height:32px;font-size:9px}.float-chip{padding:7px}.chip-one{top:47px;right:0}.chip-two{bottom:38px;left:0}.hero-caption{bottom:0;right:10px;font-size:7px}.hero-spark{font-size:24px}.spark-a{top:20px;right:45px}.section{padding-top:68px;padding-bottom:68px}.how{grid-template-columns:1fr;gap:20px}.how-art{height:270px;order:2}.orbit-a{width:270px;height:160px}.orbit-b{height:230px;width:220px}.athlete{transform:scale(.78) rotate(-4deg)}.art-stamp{right:8%;bottom:0}.how-copy{order:1}.section h2{font-size:54px}.section-intro{font-size:12px}.step{padding:14px 0}.features,.paths,.pricing{padding-inline:17px}.feature-layout{grid-template-columns:1fr;gap:8px;margin-top:25px}.feature-row{grid-template-columns:42px 1fr 20px;padding:13px 0;gap:10px}.feature-icon{width:38px;height:38px}.feature-row h3{font-size:10px}.feature-row p{font-size:9px}.feature-phone{transform:scale(.83);height:390px;margin-top:5px}.feature-phone .phone-wrap{margin-left:90px}.extras{grid-template-columns:1fr;gap:5px}.extras-heading h2{font-size:44px}.tool-cloud{height:300px;transform:none}.tool-sheet{transform:rotate(7deg) scale(.85)}.tool-tile{transform:scale(.85)}.tile-a{left:3%}.tile-b{right:1%}.tile-c{left:0}.tile-d{right:0}.path-grid{grid-template-columns:1fr;gap:13px;margin-top:25px}.path-card{padding:22px;border-radius:16px}.path-card h3{font-size:27px}.reviews-top{align-items:start}.reviews-top h2{font-size:49px}.reviews-top .button{max-width:145px;height:38px;padding:0 11px;font-size:7px;gap:5px;margin-top:30px}.review-grid{grid-template-columns:1fr;gap:11px;margin-top:22px}.review-card{padding:16px}.review-card>p{min-height:0;font-size:11px}.price-grid{grid-template-columns:1fr;gap:14px;margin-top:25px}.price-card{padding:23px}.price{font-size:43px}.comparison{padding:7px 10px}.comparison-title,.comparison-row{grid-template-columns:1fr 65px 65px;padding:11px 3px;font-size:8px}.pocket{margin-top:60px;margin-bottom:0;padding:22px 18px;gap:15px;flex-wrap:wrap}.pocket-icon{width:58px;height:72px;border-radius:12px}.pocket-icon svg{width:32px}.pocket h2{font-size:31px}.pocket p{font-size:9px;max-width:220px}.pocket .button{width:100%;margin:4px 0 0}.faq{padding-top:65px;padding-bottom:65px}.faq-item button{padding:15px 13px;font-size:10px}.faq-item>p{padding:0 13px 15px;font-size:10px}.footer{padding:40px 0 17px}.footer-main{gap:30px}.footer-links{gap:28px}.footer-links a{font-size:9px}.footer-bottom{font-size:7px;gap:12px}.footer-bottom span:last-child{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Captain Workout reference design tokens */
+:root {
+  --cw-page: #C8DBF7;
+  --cw-page-rgb: 200, 219, 247;
+  --cw-bg: #DCE4F2;
+  --cw-surface: #F4F7FC;
+  --cw-surface-2: #EEF2F9;
+  --cw-line: #B4C6E4;
+  --cw-blue: #90B4DE;
+  --cw-blue-soft: #C9D6EC;
+  --cw-mid: #7E9CC6;
+  --cw-navy: #2C3A52;
+  --cw-navy-2: #4E5D78;
+  --cw-muted: #5B6B85;
+  --cw-ink: #111111;
+  --cw-font-body: "Jost", system-ui, sans-serif;
+  --cw-font-display: "Montserrat", "Jost", system-ui, sans-serif;
+  --cw-series-1: #90B4DE;
+  --cw-series-2: #B3A5DC;
+  --cw-series-3: #93CDB6;
+  --cw-series-4: #EFBA8C;
+  --cw-series-5: #E3A1AF;
+  --cw-series-6: #7E9CC6;
+}
+
+/* Sunburst hover effect from the supplied Hero Hub CSS. */
+.btn-rays {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.btn-rays::before,
+.btn-rays::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.btn-rays::before {
+  width: 220%;
+  aspect-ratio: 1;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.55) 0deg 7deg, rgba(255,255,255,0) 7deg 30deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.4) 34%, transparent 64%);
+  mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.4) 34%, transparent 64%);
+  animation: btnRays 12s linear infinite;
+}
+.btn-rays::after {
+  width: 90%;
+  height: 180%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255,214,120,.4), rgba(255,190,90,.12) 55%, rgba(255,190,90,0));
+  animation: btnRaysGlow 3.4s ease-in-out infinite;
+}
+.btn-rays:not(:disabled):hover::before,
+.btn-rays:not(:disabled):hover::after,
+.btn-rays:focus-visible::before,
+.btn-rays:focus-visible::after { opacity: 1; }
+.btn-rays:not(:disabled):hover,
+.btn-rays:focus-visible { text-shadow: 0 1px 3px rgba(44,58,82,.55); }
+.btn-rays--light:not(:disabled):hover,
+.btn-rays--light:focus-visible { text-shadow: 0 1px 2px rgba(255,255,255,.7); }
+.btn-rays:not(:hover):not(:focus-visible)::after { animation: none; }
+@keyframes btnRays { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes btnRaysGlow {
+  0%, 100% { opacity: .78; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-rays::before, .btn-rays::after { animation: none; }
+}
+
+/* Keep the button text above the decorative rays. */
+.btn-rays > * { position: relative; z-index: 1; }
