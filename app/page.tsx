@@ -1,40 +1,270 @@
+// @ts-nocheck
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-type Feature = [string, string, string, [string, string[]]];
-const features: Feature[] = [
-  ["▣","Workout tracker","Log every set, rep and weight. Keep your training organised in one place.",["Incline bench press",["Set 1|70 × 10","Set 2|70 × 9","Set 3|72.5 × 8","Rest|1:58"]]],
-  ["▤","Programs & routines","Build your own split or follow a training plan. Your next session is always ready.",["Today: Upper A",["Bench press|4 sets","Row|3 sets","Next: Lower A|Tomorrow"]]],
-  ["▲","Progress","See your volume, consistency and personal bests move in the right direction.",["This month",["Workouts|14","Volume|48,200 kg"]]],
-  ["◉","Body check-ins","Keep track of your weight, measurements and progress over time.",["Check-in",["Weight|78.4 kg","Body fat|15.2%"]]],
-  ["✚","Nutrition & habits","Keep useful daily fitness information together as your routine develops.",["Daily habits",["Water|2.0 L","Protein|On track","Steps|8,420"]]]
+
+const Row = ({ a, b }) => (
+  <div className="r"><span>{a}</span><b>{b}</b></div>
+);
+const Bar = ({ w }) => (
+  <div className="bar"><i style={{ width: w }} /></div>
+);
+
+const TOOLS = [
+  { icon: "▣", title: "Workout tracker", text: "Log every set, rep and weight in one tap, with a rest timer that keeps your music playing.",
+    screen: ["Incline bench press", [["Set 1", "70 × 10"], ["Set 2", "70 × 9"], ["Set 3", "72.5 × 8"], ["Rest", "1:58"]]] },
+  { icon: "▤", title: "Programs & routines", text: "Follow a ready-made program or build your own. Your next workout is always ready.",
+    screen: ["Today: Upper A", [["Bench press", "4 sets"], ["Row", "3 sets"], ["Next: Lower A", "Tomorrow"]]] },
+  { icon: "▲", title: "Progress", text: "Volume, consistency and personal bests, so you can see your training pay off.",
+    screen: ["This month", [["Workouts", "14"], ["Volume", "48,200 kg"]], "75%"] },
+  { icon: "◉", title: "Body check-ins", text: "Weight, body fat, measurements and photos, with the trend on one chart.",
+    screen: ["Check-in", [["Weight", "78.4 kg"], ["Body fat", "15.2%"]], "58%"] },
+  { icon: "✚", title: "Supplements", text: "Tick off your daily stack and get a warning before anything runs out.",
+    screen: ["Daily stack", [["Creatine", "Taken"], ["Vitamin D", "Taken"], ["Protein", "6 days left"]]] },
 ];
-const faqs = [
- ["What is AV FIT?","AV FIT is a training hub that helps you plan workouts, log sets and track your fitness progress in one place."],
- ["Is AV FIT an app?","AV FIT is designed to work in your browser on your phone, tablet or computer."],
- ["Can I use it for free?","Yes. You can start with the free plan and explore the core workout tools."],
- ["Can I create my own workout plan?","Yes. AV FIT is designed to help you create and organise your own workout routines."],
- ["Can I track my progress?","AV FIT includes workout tracking and progress tools to help you follow your training over time."],
- ["Do I need to download anything?","No app-store download is required. Open AV FIT in a modern web browser."]
+
+const PLANS = [
+  { id: "m", icon: "1", name: "Monthly", price: "TBA", sub: "Details coming soon", note: "Flexible" },
+  { id: "q", icon: "3", name: "Quarterly", price: "TBA", sub: "Details coming soon", note: "Coming soon" },
+  { id: "y", icon: "12", name: "Annually", price: "TBA", sub: "Details coming soon", note: "Coming soon", best: true },
 ];
-function Row({a,b}:{a:string;b:string}) { return <div className="r"><span>{a}</span><b>{b}</b></div>; }
-function Brand(){ return <a className="logo" href="#top">AV FIT</a>; }
-export default function Home(){
- const [menu,setMenu]=useState(false),[active,setActive]=useState(0),[faq,setFaq]=useState<number|null>(0),[dark,setDark]=useState(false);
- const current=features[active] as [string,string,string,[string,string[]]];
- return <>
- <header className="top"><div className="w"><button className="ib mobile-toggle" aria-label="Toggle menu" aria-expanded={menu} onClick={()=>setMenu(!menu)}>☰</button><Brand/><nav className={menu?"menu on":"menu"}>{[["#how","How it works"],["#tools","Features"],["#plans","Pricing"],["#faq","FAQ"]].map(([h,t])=><a key={h} href={h} onClick={()=>setMenu(false)}>{t}</a>)}</nav><div className="head-actions"><button className="ib theme-toggle" aria-label="Toggle dark theme" aria-pressed={dark} onClick={()=>{const next=!dark;setDark(next);document.documentElement.dataset.theme=next?"dark":"light";}}>◐</button><a className="btn nav-cta" href="#plans">Get started</a></div></div></header>
- <main id="top">
- <div className="w hero"><span className="kick">Your fitness command center</span><h1>Your training.<br/>Your progress.<br/><em>One hub.</em></h1><p className="lead">Build your workouts, track your lifts, manage your nutrition and see yourself getting stronger. Everything you need to transform your physique, in one place.</p><a className="btn" href="#plans">Start training for free →</a><small>No credit card required · No download needed</small><div className="devs"><div className="scr d"><Row a="Ready to train?" b="Upper A"/><Row a="Bench press" b="80 × 8"/><Row a="Volume" b="12,400"/></div><div className="scr m"><Row a="Set 1" b="70×10"/><Row a="Set 2" b="70×9"/><Row a="Rest" b="1:58"/></div></div><div className="chk"><span>Free to start</span><span>Any device</span><span>No credit card</span></div></div>
- <section id="how"><div className="w how"><div className="fig" aria-hidden="true"></div><div><span className="kick">A simple system. Real progress.</span><h2>How does it work?</h2><p style={{marginTop:10,color:"var(--navy2)"}}>No guesswork. No scattered notes. Just a simple system to keep your training on track.</p><div className="st">{[["01","Plan it.","Build your own routine or choose a training plan that fits your goals."],["02","Train it.","Log your sets, reps and weights. Focus on showing up and doing the work."],["03","Track it.","Follow your strength, consistency and progress over time."]].map(([n,t,d])=><div className="step-row" key={n}><span className="k">STEP {n}</span><div><h3>{t}</h3><p>{d}</p></div></div>)}</div></div></div></section>
- <section id="tools"><div className="w c"><span className="kick">Less guessing. More doing.</span><h2>Every tool.<br/><em>One mission.</em></h2><p style={{marginTop:10,color:"var(--navy2)"}}>Everything you need to build a stronger, more consistent you.</p></div><div className="w tool"><div className="tl" role="tablist" aria-label="AV FIT features">{features.map((f,i)=><button key={f[1]} className="ti" role="tab" aria-selected={active===i} onClick={()=>setActive(i)}><span className="ic">{f[0]}</span><div><strong>{f[1]}</strong><span>{f[2]}</span></div></button>)}</div><div className="ph" aria-live="polite"><h4>{current[3][0]}</h4>{current[3][1].map((r:string)=>{const [a,b]=r.split("|");return <Row key={a} a={a} b={b}/>})}</div></div></section>
- <section><div className="w c"><span className="kick">And that's just the start</span><h2>More tools.<br/><em>More momentum.</em></h2><p style={{marginTop:10,color:"var(--navy2)"}}>One place to keep every part of your fitness journey moving.</p><div className="float"><div className="ph"><Row a="Weekly report" b="This week"/><div className="bar"><i style={{width:"70%"}}/></div><Row a="Workouts" b="18"/></div><span className="tile" style={{transform:"rotate(-6deg)",background:"var(--blue)",left:"2%",top:"6%"}}>Body<br/>stats</span><span className="tile" style={{transform:"rotate(5deg)",background:"var(--s5)",right:"2%",top:"2%"}}>Insights</span><span className="tile" style={{transform:"rotate(-4deg)",background:"var(--s2)",right:"8%",top:"48%"}}>Nutrition</span><span className="tile" style={{transform:"rotate(6deg)",background:"var(--s4)",left:"6%",bottom:"8%"}}>Routines</span><span className="tile" style={{transform:"rotate(-5deg)",background:"var(--s3)",right:"22%",bottom:0}}>Check-ins</span></div></div></section>
- <section><div className="w c"><span className="kick">Your training. Your choice.</span><h2>Two paths.<br/><em>One mission.</em></h2><div className="cards" style={{textAlign:"left"}}><article className="card"><span className="ic">▤</span><h3>Build your own.</h3><p>Create your own program, organise your routines and train your way.</p><span className="kick">Free to get started</span><a className="btn o" href="#plans">Create my program</a></article><article className="card dk"><span className="ic">◆</span><h3>Follow a system.</h3><p>Bring structure to your training and build consistency session by session.</p><span className="kick">A clearer way to train</span><a className="btn b" href="#plans">Explore AV FIT</a></article></div></div></section>
- <section><div className="w c"><span className="kick">Built around your routine</span><h2>Made to keep you<br/><em>moving forward.</em></h2><p style={{marginTop:10,color:"var(--navy2)"}}>Keep your training, routines and progress together instead of jumping between notes and tools.</p></div></section>
- <section id="plans"><div className="w c"><span className="kick">Start where you are</span><h2>Free to start.<br/><em>Pro to level up.</em></h2><p style={{marginTop:10,color:"var(--navy2)"}}>Build your foundation. Unlock more when you're ready.</p><div className="cards" style={{textAlign:"left"}}><article className="card"><h3>AV FIT Free</h3><p>Everything you need to get moving.</p><div className="big">Free <small>to get started</small></div><ul className="t">{["Workout tracking","Create and organise routines","Track your training","Follow your progress","Core fitness tools"].map(x=><li key={x}>{x}</li>)}</ul><a className="btn o full" href="#how">Get started</a></article><article className="card dk"><span className="badge">PRO</span><h3>AV FIT Pro</h3><p>For the ones ready to push further.</p><div className="big">Pro <small>plan details coming soon</small></div><ul className="t">{["Everything in Free","More ways to organise training","Additional progress tools","More room to grow","Extra tools as they become available"].map(x=><li key={x}>{x}</li>)}</ul><a className="btn b full" href="#faq">Explore Pro</a></article></div><p style={{marginTop:20,color:"var(--navy2)"}}>Pro availability and plan details will be shared here when confirmed.</p></div></section>
- <section><div className="w"><div className="card ins"><span className="ic">⌂</span><div><span className="kick">Always with you</span><h2 style={{margin:"6px 0 8px",fontSize:"1.8rem"}}>Your gym. In your pocket.</h2><p style={{color:"var(--navy2)"}}>Open AV FIT on your phone or computer and pick up where you left off.</p></div></div></div></section>
- <section id="faq"><div className="w"><div className="c"><span className="kick">Good questions. Straight answers.</span><h2>Frequently asked<br/><em>questions.</em></h2></div>{faqs.map(([q,a],i)=><details key={q} open={faq===i}><summary onClick={(e)=>{e.preventDefault();setFaq(faq===i?null:i)}}>{q}</summary><p>{a}</p></details>)}</div></section>
- </main>
- <footer><div className="w"><div className="fg"><div><Brand/><p style={{marginTop:8,color:"var(--navy2)"}}>Train with purpose.<br/>Progress with confidence.</p></div><div><h4>EXPLORE</h4><a href="#how">How it works</a><a href="#tools">Features</a><a href="#plans">Pricing</a></div><div><h4>SUPPORT</h4><a href="#faq">FAQs</a><a href="#faq">Help & FAQs</a><a href="#top">Back to top</a></div></div><p className="footer-note">© 2026 AV FIT. BUILT FOR PROGRESS.</p></div></footer>
- </>;
+
+const FAQS = [
+  ["What is AV FIT?", "Your space to plan training, log workouts and track progress from any device."],
+  ["Is it an app?", "AV FIT runs in your browser, so there is nothing to download. It works on phones and computers."],
+  ["How do I access it?", "Open AV FIT in your browser and use the available features."],
+  ["Can I use it for free?", "AV FIT has a free starting option. Pro plan details will be shared when confirmed."],
+  ["What is Pro?", "Pro plan features and availability will be announced here when confirmed."],
+];
+
+const COMPARE = [
+  ["Plan features and limits", "To be confirmed", "To be confirmed"],
+];
+
+function useCountdown(ms) {
+  const [target] = useState(() => Date.now() + ms);
+  const [left, setLeft] = useState(ms);
+  useEffect(() => {
+    const t = setInterval(() => setLeft(Math.max(0, target - Date.now())), 1000);
+    return () => clearInterval(t);
+  }, [target]);
+  const d = 864e5, h = 36e5;
+  return [Math.floor(left / d), Math.floor((left % d) / h), Math.floor((left % h) / 6e4), Math.floor((left % 6e4) / 1e3)]
+    .map((n) => String(n).padStart(2, "0"));
+}
+
+function ToolScreen({ tool }) {
+  const [title, rows, bar] = tool.screen;
+  return (
+    <div className="ph" aria-live="polite">
+      <h4>{title}</h4>
+      {rows.map(([a, b]) => <Row key={a} a={a} b={b} />)}
+      {bar && <Bar w={bar} />}
+    </div>
+  );
+}
+
+export default function App() {
+  const [menu, setMenu] = useState(false);
+  const [theme, setTheme] = useState(null); // null = follow the device
+  const [tool, setTool] = useState(0);
+  const [plan, setPlan] = useState("y");
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme) root.dataset.theme = theme;
+    else delete root.dataset.theme;
+  }, [theme]);
+
+  const toggleTheme = () => {
+    const dark = theme ? theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    setTheme(dark ? "light" : "dark");
+  };
+
+  const price = PLANS.find((p) => p.id === plan).price;
+
+  return (
+    <>
+      <header className="top">
+        <div className="w">
+          <button className="ib" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>☰</button>
+          <a className="logo" href="#top">AV FIT</a>
+          <button className="ib" aria-label="Toggle theme" onClick={toggleTheme}>◐</button>
+        </div>
+        <nav className={"menu" + (menu ? " on" : "")}>
+          {[["#how", "How it works"], ["#tools", "Tools"], ["#plans", "Pricing"], ["#faq", "FAQ"]].map(([h, l]) => (
+            <a key={h} href={h} onClick={() => setMenu(false)}>{l}</a>
+          ))}
+        </nav>
+      </header>
+
+      <main id="top">
+        <div className="w hero">
+          <span className="kick">Your fitness command center</span>
+          <h1>Your training.<br />Your progress.<br /><em>One hub.</em></h1>
+          <p className="lead">Build your workouts, track your lifts, manage your nutrition and see yourself getting stronger. Everything you need to transform your physique, in one place.</p>
+          <a className="btn" href="#plans">Start training for free →</a>
+          <small>No credit card required · No download needed</small>
+          <div className="devs" aria-hidden="true">
+            <div className="scr d"><Row a="Ready to train?" b="Upper A" /><Row a="Bench press" b="80×8" /><Row a="Volume" b="12,400" /></div>
+            <div className="scr m"><Row a="Set 1" b="70×10" /><Row a="Set 2" b="70×9" /><Row a="Rest" b="1:58" /></div>
+          </div>
+          <div className="chk"><span>Free to start</span><span>Any device</span><span>No credit card</span></div>
+        </div>
+
+        <section id="how">
+          <div className="w how">
+            <div className="fig">Add your own illustration here</div>
+            <div>
+              <h2>How does it work?</h2>
+              <p style={{ marginTop: 10, color: "var(--navy2)" }}>No gimmicks. No confusion. Just a clear system for building muscle.</p>
+              <div className="st">
+                {[["01", "Plan it.", "Create your own program or follow a ready-made training plan."],
+                  ["02", "Train it.", "Log your sets, reps and weights. Focus on your workout."],
+                  ["03", "Track it.", "See your strength, physique and consistency improve over time."]].map(([n, t, p]) => (
+                  <Step key={n} n={n} title={t} text={p} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tools">
+          <div className="w c">
+            <h2>Every tool.<br />One mission.</h2>
+            <p style={{ marginTop: 10, color: "var(--navy2)" }}>Everything you need to build a stronger version of yourself.</p>
+          </div>
+          <div className="w tool">
+            <div className="tl" role="tablist" aria-label="Hub tools">
+              {TOOLS.map((t, i) => (
+                <button key={t.title} className="ti" role="tab" aria-selected={tool === i} onClick={() => setTool(i)}>
+                  <span className="ic">{t.icon}</span>
+                  <div><strong>{t.title}</strong><span>{t.text}</span></div>
+                </button>
+              ))}
+            </div>
+            <ToolScreen tool={TOOLS[tool]} />
+          </div>
+        </section>
+
+        <section>
+          <div className="w c">
+            <h2>And that’s just the start. More Pro features are coming.</h2>
+            <div className="float">
+              <div className="ph" aria-hidden="true"><Row a="Monthly report" b="May" /><Bar w="70%" /><Row a="Workouts" b="18" /></div>
+              <span className="tile" style={{ "--r": "-6deg", background: "var(--blue)", left: "2%", top: "6%" }}>Body<br />stats</span>
+              <span className="tile" style={{ "--r": "5deg", background: "var(--s5)", right: "2%", top: "2%" }}>Monthly<br />reports</span>
+              <span className="tile" style={{ "--r": "-4deg", background: "var(--s2)", right: "8%", top: "48%" }}>Supple-<br />ments</span>
+              <span className="tile" style={{ "--r": "6deg", background: "var(--s4)", left: "6%", bottom: "8%" }}>Recipes</span>
+              <span className="tile" style={{ "--r": "-5deg", background: "var(--s3)", right: "22%", bottom: 0 }}>Custom<br />exercises</span>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div className="w c">
+            <span className="kick">Your training. Your choice.</span>
+            <h2 style={{ marginTop: 8 }}>Two paths. <em>One mission.</em></h2>
+            <div className="cards" style={{ textAlign: "left" }}>
+              <div className="card">
+                <span className="ic">▤</span><h3>Build your own.</h3>
+                <p>Already have a routine? Create your own program and train your way.</p>
+                <span className="kick">Free to get started</span>
+                <a className="btn o" href="#plans">Create my program</a>
+              </div>
+              <div className="card dk">
+                <span className="ic">◆</span><h3>Follow our system.</h3>
+                <p>Get a complete training system and follow it directly inside the hub.</p>
+                <span className="kick" style={{ color: "var(--blue)" }}>Pro included for a limited time</span>
+                <a className="btn b" href="#plans">Explore programs</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="plans">
+          <div className="w c">
+            <h2>Free to start.<br />Pro to level up.</h2>
+            <div className="cards" style={{ textAlign: "left" }}>
+              <div className="card">
+                <h3>AV FIT</h3><p>Everything you need to get started.</p>
+                <div className="big">$0 <small style={{ font: "600 1rem var(--f)" }}>Free forever</small></div>
+                <ul className="t">{["Unlimited workouts", "Calorie and macro targets", "3 custom routines", "Basic progress tracking", "Achievements"].map((x) => <li key={x}>{x}</li>)}</ul>
+                <a className="btn o full" href="#">Start for free</a>
+              </div>
+              <div className="card dk">
+                <span className="badge">PRO</span>
+                <h3>AV FIT Pro</h3><p>Unlock your full training potential.</p>
+                <div className="big">{price} <small style={{ font: "600 1rem var(--f)" }}>/ month</small></div>
+                <ul className="t">{["Everything in Free", "Unlimited custom routines", "Advanced progress tracking", "Full workout history", "Supplement tracker", "Progress photos"].map((x) => <li key={x}>{x}</li>)}</ul>
+                <a className="btn b full" href="#">Explore Pro</a>
+              </div>
+            </div>
+
+            <p style={{ marginTop: 22, fontWeight: 800 }}>Compare all features ↓</p>
+            <div className="tw" style={{ textAlign: "left" }}>
+              <table>
+                <thead><tr><th>Feature</th><th>Free</th><th>Pro</th></tr></thead>
+                <tbody>{COMPARE.map(([f, a, b]) => <tr key={f}><td>{f}</td><td>{a}</td><td>{b}</td></tr>)}</tbody>
+              </table>
+            </div>
+
+            <h2 style={{ marginTop: 56, fontSize: "clamp(1.5rem,3.4vw,2.2rem)" }}>Choose your Pro plan</h2>
+            <div className="pl">
+              {PLANS.map((p) => (
+                <button key={p.id} className="pb" aria-pressed={plan === p.id} onClick={() => setPlan(p.id)}>
+                  {p.best && <em>BEST VALUE</em>}
+                  <span className="ic">{p.icon}</span>
+                  <span className="kick">{p.name}</span>
+                  <strong>{p.price}</strong>
+                  <span>{p.sub}</span>
+                  <b>{p.note}</b>
+                </button>
+              ))}
+            </div>
+            <p style={{ marginTop: 20, color: "var(--navy2)" }}>Pro pricing, billing and trial details have not been published yet.</p>
+          </div>
+        </section>
+
+        <section>
+          <div className="w">
+            <div className="card ins">
+              <span className="ic">⌂</span>
+              <div>
+                <span className="kick">Always with you</span>
+                <h2 style={{ margin: "6px 0 8px", fontSize: "1.8rem" }}>Your gym. In your pocket.</h2>
+                <p style={{ color: "var(--navy2)" }}>Open AV FIT in your browser on your phone or computer and pick up where you left off.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="faq">
+          <div className="w">
+            <h2 className="c">Frequently asked questions</h2>
+            {FAQS.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div className="w">
+          <div className="fg">
+            <div><a className="logo" href="#top">AV FIT</a><p style={{ marginTop: 8, color: "var(--navy2)" }}>Train with purpose. Progress with confidence.</p></div>
+            <div><h4>EXPLORE</h4><a href="#">Programs</a><a href="#">Guides</a><a href="#">Exercise library</a></div>
+            <div><h4>TOOLS</h4><a href="#">Calorie &amp; macro</a><a href="#">Body fat</a><a href="#">BMI</a></div>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+function Step({ n, title, text }) {
+  return (
+    <>
+      <span className="k">STEP {n}</span>
+      <div><h3>{title}</h3><p>{text}</p></div>
+    </>
+  );
 }
