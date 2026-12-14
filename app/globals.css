@@ -376,6 +376,22 @@ button,a{overflow-wrap:anywhere}
 }
 
 
+/* Alternate the two supplied PNG poses in a stepped stop-motion loop. */
+#how .fig .how-standing-frame{
+  animation: how-png-stopmotion 1.2s steps(1,end) infinite;
+}
+#how .fig .how-standing-frame.frame-one{animation-delay:0s}
+#how .fig .how-standing-frame.frame-two{animation-delay:-.6s;opacity:0}
+@keyframes how-png-stopmotion{
+  0%,49.999%{opacity:1}
+  50%,100%{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  #how .fig .how-standing-frame{animation:none}
+  #how .fig .how-standing-frame.frame-one{opacity:1}
+  #how .fig .how-standing-frame.frame-two{opacity:0}
+}
+
 /* How section character placement — based only on the supplied reference */
 #how .fig{
   position:relative;
