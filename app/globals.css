@@ -7,3 +7,27 @@
 :root[data-theme="dark"] .r{color:#edf3fc}:root[data-theme="dark"] .logo{color:var(--navy)}:root[data-theme="dark"] .btn.o{color:var(--navy)}:root[data-theme="dark"] .badge{color:#111}
 .btn{border-width:3px;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
 @media(max-width:640px){.head-actions{gap:8px}.theme-toggle{width:34px;height:34px}}
+
+/* Reference-matched mobile header and hero */
+@media(max-width:640px){
+ .top .w{display:grid;grid-template-columns:42px 1fr 42px;gap:8px;min-height:48px;position:relative}
+ .top .logo{grid-column:2;grid-row:1;justify-self:center;margin:0;font-size:1.1rem}
+ .mobile-toggle{grid-column:1;grid-row:1}
+ .head-actions{grid-column:3;grid-row:1;justify-content:flex-end}
+ .head-actions .nav-cta{display:none}
+ .theme-toggle{width:32px;height:32px}
+ .hero{padding-top:28px;gap:14px}
+ .hero .kick{font-size:9px;letter-spacing:2.5px}
+ .hero h1{font-size:clamp(37px,10.8vw,49px);line-height:.98;letter-spacing:-.025em}
+ .hero .lead{max-width:36ch;font-size:13px;line-height:1.5;margin-top:0}
+ .hero>.btn{min-width:80%;padding:12px 16px;font-size:11px}
+ .hero small{font-size:10px}
+ .devs{width:100%;gap:8px;margin-top:10px;align-items:stretch}
+ .scr.d{width:62%;padding:7px;border-radius:12px}
+ .scr.m{width:32%;padding:7px;border-radius:18px}
+ .scr .r{font-size:10px;padding:6px 7px;white-space:nowrap}
+ .chk{width:100%;gap:15px;font-size:10px;padding-top:2px}
+ .chk span:before{margin-right:5px}
+ .how{padding-top:22px}
+ .fig{max-width:none;width:100%;aspect-ratio:1.55;border-radius:0;background:repeating-linear-gradient(135deg,#9dbde4 0 9px,#b7d0ef 9px 18px);box-shadow:6px 6px 0 var(--ink)}
+}
