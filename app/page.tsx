@@ -1,7 +1,7 @@
 // @ts-nocheck
 "use client";
 import { useEffect, useState } from "react";
-import { Dumbbell, ClipboardList, ChartNoAxesColumnIncreasing, UserRound, Pill } from "lucide-react";
+import { Dumbbell, ClipboardList, ChartNoAxesColumnIncreasing, UserRound, Pill, Menu as MenuIcon, X, Sun, Moon } from "lucide-react";
 
 
 const Row = ({ a, b }) => (
@@ -87,15 +87,28 @@ export default function App() {
   return (
     <>
       <header className="top">
-        <div className="w">
-          <button className="ib" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>☰</button>
-          <a className="logo" href="#top">AV FIT</a>
-          <button className="ib" aria-label="Toggle theme" onClick={toggleTheme}>◐</button>
+        <div className="w nav-inner">
+          <a className="logo" href="#top" onClick={() => setMenu(false)}>AV FIT<span className="logo-dot">.</span></a>
+          <nav className="desktop-nav" aria-label="Main navigation">
+            { [["#how", "How it works"], ["#tools", "Tools"], ["#plans", "Pricing"], ["#faq", "FAQ"]].map(([h, l]) => (
+              <a key={h} href={h}>{l}</a>
+            ))}
+          </nav>
+          <div className="nav-actions">
+            <a className="nav-cta" href="#plans">Get started <span aria-hidden="true">↗</span></a>
+            <button className="ib theme-toggle" aria-label="Toggle theme" onClick={toggleTheme}>
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+            <button className="ib menu-toggle" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu(!menu)}>
+              {menu ? <X size={21} /> : <MenuIcon size={21} />}
+            </button>
+          </div>
         </div>
-        <nav className={"menu" + (menu ? " on" : "")}>
-          {[["#how", "How it works"], ["#tools", "Tools"], ["#plans", "Pricing"], ["#faq", "FAQ"]].map(([h, l]) => (
-            <a key={h} href={h} onClick={() => setMenu(false)}>{l}</a>
+        <nav className={"menu" + (menu ? " on" : "")} aria-label="Mobile navigation">
+          { [["#how", "How it works"], ["#tools", "Tools"], ["#plans", "Pricing"], ["#faq", "FAQ"]].map(([h, l]) => (
+            <a key={h} href={h} onClick={() => setMenu(false)}>{l}<span aria-hidden="true">↗</span></a>
           ))}
+          <a className="mobile-cta" href="#plans" onClick={() => setMenu(false)}>Get started <span aria-hidden="true">→</span></a>
         </nav>
       </header>
 
