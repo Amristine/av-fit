@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 
-const features = [
+type Feature = [string, string, string, [string, string[]]];
+const features: Feature[] = [
   ["▣","Workout tracker","Log every set, rep and weight. Keep your training organised in one place.",["Incline bench press",["Set 1|70 × 10","Set 2|70 × 9","Set 3|72.5 × 8","Rest|1:58"]]],
   ["▤","Programs & routines","Build your own split or follow a training plan. Your next session is always ready.",["Today: Upper A",["Bench press|4 sets","Row|3 sets","Next: Lower A|Tomorrow"]]],
   ["▲","Progress","See your volume, consistency and personal bests move in the right direction.",["This month",["Workouts|14","Volume|48,200 kg"]]],
