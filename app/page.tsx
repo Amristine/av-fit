@@ -1,123 +1,39 @@
 "use client";
-
 import { useState } from "react";
-import {
-  ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronRight,
-  Dumbbell, Menu, Smartphone, Timer, TrendingUp, Trophy, X, Zap, Activity,
-  ClipboardList, Apple, ChartNoAxesCombined, ShieldCheck, Play, Star
-} from "lucide-react";
 
 const features = [
-  { icon: Dumbbell, title: "WORKOUT TRACKER", text: "Log every set, rep and weight. Keep your focus on the work, not the paperwork." },
-  { icon: ClipboardList, title: "PROGRAMS & ROUTINES", text: "Build your own split or follow a plan. Your next session is always ready." },
-  { icon: TrendingUp, title: "PROGRESS", text: "See your volume, consistency and personal bests move in the right direction." },
-  { icon: Activity, title: "BODY CHECK-INS", text: "Keep an eye on your weight, measurements and progress over time." },
-  { icon: Apple, title: "NUTRITION", text: "Set calorie and macro targets that support the way you want to train." },
+  ["▣","Workout tracker","Log every set, rep and weight. Keep your training organised in one place.",["Incline bench press",["Set 1|70 × 10","Set 2|70 × 9","Set 3|72.5 × 8","Rest|1:58"]]],
+  ["▤","Programs & routines","Build your own split or follow a training plan. Your next session is always ready.",["Today: Upper A",["Bench press|4 sets","Row|3 sets","Next: Lower A|Tomorrow"]]],
+  ["▲","Progress","See your volume, consistency and personal bests move in the right direction.",["This month",["Workouts|14","Volume|48,200 kg"]]],
+  ["◉","Body check-ins","Keep track of your weight, measurements and progress over time.",["Check-in",["Weight|78.4 kg","Body fat|15.2%"]]],
+  ["✚","Nutrition & habits","Keep useful daily fitness information together as your routine develops.",["Daily habits",["Water|2.0 L","Protein|On track","Steps|8,420"]]]
 ];
-
 const faqs = [
-  ["What is AV FIT?", "AV FIT is your training hub: plan workouts, log sets, track progress and keep your fitness routine organised in one place."],
-  ["Is AV FIT an app?", "AV FIT is designed as a responsive web app. You can use it in your browser on your phone, tablet or computer."],
-  ["Can I use it for free?", "Yes. Start with the free plan and upgrade only if you need the extra tools."],
-  ["Can I create my own workout plan?", "Yes. You can create routines that fit your schedule, goals and available equipment."],
-  ["Can I track my progress?", "The product direction includes workout history, personal bests and body check-ins so you can follow your progress."],
-  ["Do I need to download anything?", "No app-store download is required to explore this landing page. The product can be opened in a modern browser."],
-  ["Can beginners use AV FIT?", "Absolutely. Start with a simple routine, learn the movements and build consistency one session at a time."],
-  ["Can I cancel a Pro plan?", "Plan and billing controls will be available when subscriptions are connected."],
+ ["What is AV FIT?","AV FIT is a training hub that helps you plan workouts, log sets and track your fitness progress in one place."],
+ ["Is AV FIT an app?","AV FIT is designed to work in your browser on your phone, tablet or computer."],
+ ["Can I use it for free?","Yes. You can start with the free plan and explore the core workout tools."],
+ ["Can I create my own workout plan?","Yes. AV FIT is designed to help you create and organise your own workout routines."],
+ ["Can I track my progress?","AV FIT includes workout tracking and progress tools to help you follow your training over time."],
+ ["Do I need to download anything?","No app-store download is required. Open AV FIT in a modern web browser."]
 ];
-
-function Brand() {
-  return <a className="brand" href="#top" aria-label="AV FIT home"><span className="brand-mark"><Dumbbell size={19}/></span><span>AV<span className="brand-accent">FIT</span><small>TRAIN WITH PURPOSE</small></span></a>;
-}
-
-function PhonePreview() {
-  return <div className="phone-wrap" aria-label="Workout tracker preview">
-    <div className="phone">
-      <div className="phone-notch"/>
-      <div className="phone-head"><span>9:41</span><span>● ● ▰</span></div>
-      <div className="phone-brand">AV FIT <span>•••</span></div>
-      <div className="phone-greeting">TODAY'S WORKOUT <b>UPPER BODY A</b></div>
-      <div className="phone-stat-row"><div><small>VOLUME</small><b>4,820 <i>kg</i></b></div><div><small>EXERCISES</small><b>06 <i>/ 08</i></b></div></div>
-      <div className="exercise-card"><div className="exercise-title"><b>BENCH PRESS</b><span className="tag">CHEST</span></div><small>Last session · 60 kg × 8</small><div className="set-head"><span>SET</span><span>KG</span><span>REPS</span><span>✓</span></div>{[1,2,3].map(n=><div className="set-row" key={n}><b>{n}</b><strong>60</strong><strong>{n===3?"7":"8"}</strong><span className="checked"><Check size={12}/></span></div>)}</div>
-      <div className="exercise-card second"><div className="exercise-title"><b>INCLINE DUMBBELL</b><span className="tag">CHEST</span></div><small>Next exercise</small><div className="set-row muted"><b>1</b><strong>22</strong><strong>10</strong><span>○</span></div><div className="set-row muted"><b>2</b><strong>22</strong><strong>10</strong><span>○</span></div></div>
-      <div className="phone-bottom"><Timer size={15}/> 01:58 <span>FINISH WORKOUT</span></div>
-    </div>
-    <div className="float-chip chip-one"><Trophy size={17}/><span><b>NEW PR!</b><small>Bench press · 70 kg</small></span></div>
-    <div className="float-chip chip-two"><TrendingUp size={17}/><span><b>+12.5%</b><small>Volume this month</small></span></div>
-  </div>;
-}
-
-function MiniDashboard() {
-  return <div className="dashboard">
-    <div className="dash-top"><span className="dash-logo">AV FIT</span><span className="dash-avatar">A</span></div>
-    <div className="dash-welcome">YOUR TRAINING OVERVIEW <b>Let's get to work.</b></div>
-    <div className="dash-stats"><div><small>WORKOUTS</small><b>18</b><em>this month</em></div><div><small>TOTAL VOLUME</small><b>24.8k</b><em>kg lifted</em></div><div><small>STREAK</small><b>12 <i>days</i></b><em>keep it going</em></div></div>
-    <div className="dash-chart"><div><b>YOUR PROGRESS</b><small>Training volume · 8 weeks</small></div><div className="chart-bars">{[28,38,33,52,45,66,58,82,73,96,85,100].map((v,i)=><i key={i} style={{height:v+"%"}}/>)}</div><div className="chart-labels"><span>WEEK 01</span><span>WEEK 08</span></div></div>
-    <div className="dash-bottom"><div><b>NEXT UP</b><span>Lower body · 6 exercises</span></div><button>VIEW PLAN <ArrowRight size={13}/></button></div>
-  </div>;
-}
-
-export default function Home() {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [menuOpen, setMenuOpen] = useState(false);
-  return <main id="top">
-    <div className="announcement"><span>✳</span> YOUR TRAINING. YOUR PROGRESS. ONE HUB. <span className="announcement-right">BUILT FOR THE LONG GAME <ArrowUpRight size={12}/></span></div>
-    <header className="nav container">
-      <Brand/>
-      <nav className={menuOpen ? "nav-links show" : "nav-links"}><a href="#how">HOW IT WORKS</a><a href="#features">FEATURES</a><a href="#plans">PLANS</a><a href="#faq">FAQ</a></nav>
-      <div className="nav-actions"><a className="login" href="#plans">LOG IN <ArrowUpRight size={13}/></a><a className="button button-small btn-rays" href="#plans">GET STARTED <ArrowRight size={14}/></a></div>
-      <button className="mobile-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen?<X/>:<Menu/>}</button>
-    </header>
-
-    <section className="hero container">
-      <div className="hero-copy">
-        <div className="eyebrow"><span className="eyebrow-dot"/> YOUR ALL-IN-ONE FITNESS HUB</div>
-        <h1>YOUR TRAINING.<br/>YOUR PROGRESS.<br/><span>ONE HUB.</span></h1>
-        <p className="hero-lead">A better way to train starts with a plan. Build your workouts, track every rep, and see your progress come to life. Everything you need to keep moving forward, in one place.</p>
-        <div className="hero-buttons"><a className="button btn-rays" href="#plans">START TRAINING FOR FREE <ArrowRight size={16}/></a><a className="text-link" href="#how">SEE HOW IT WORKS <ArrowDown size={14}/></a></div>
-        <div className="hero-note"><ShieldCheck size={15}/> FREE TO START <span/> <Smartphone size={15}/> ANY DEVICE <span/> <Zap size={14}/> BUILT FOR PROGRESS</div>
-      </div>
-      <div className="hero-visual"><div className="hero-spark spark-a">✳</div><div className="hero-spark spark-b">✦</div><div className="device-back"><MiniDashboard/></div><PhonePreview/><div className="hero-caption">YOUR TRAINING COMMAND CENTER <ArrowUpRight size={13}/></div></div>
-    </section>
-
-    <section className="how section container" id="how">
-      <div className="how-art"><div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="athlete"><div className="athlete-head"/><div className="athlete-body"/><div className="athlete-arm left"/><div className="athlete-arm right"/><div className="athlete-leg left"/><div className="athlete-leg right"/><div className="barbell"><i/><b/><i/></div></div><div className="art-stamp">SHOW UP.<br/>LEVEL UP.</div></div>
-      <div className="how-copy"><div className="eyebrow">A SIMPLE SYSTEM. REAL PROGRESS.</div><h2>HOW DOES IT<br/>WORK?</h2><p className="section-intro">No guesswork. No scattered notes. Just a simple system to keep your training on track.</p>
-        {[["01","PLAN IT.","Build your own routine or choose a training plan that fits your goals."],["02","TRAIN IT.","Log your sets, reps and weights. Focus on showing up and doing the work."],["03","TRACK IT.","Watch your strength, consistency and confidence grow over time."]].map(([n,t,d])=><div className="step" key={n}><span>{n}</span><div><b>{t}</b><p>{d}</p></div><ArrowUpRight size={16}/></div>)}
-      </div>
-    </section>
-
-    <section className="features section container" id="features">
-      <div className="section-heading centered"><div className="eyebrow">LESS GUESSING. MORE DOING.</div><h2>EVERY TOOL.<br/><span>ONE MISSION.</span></h2><p>Everything you need to build a stronger, more consistent you.</p></div>
-      <div className="feature-layout"><div className="feature-list">{features.map((f,i)=><div className="feature-row" key={f.title}><div className="feature-icon"><f.icon size={19}/></div><div><h3>{f.title}</h3><p>{f.text}</p></div><span className="feature-index">0{i+1}</span></div>)}</div><div className="feature-phone"><PhonePreview/></div></div>
-    </section>
-
-    <section className="extras section container">
-      <div className="extras-heading"><span className="eyebrow">AND THAT'S JUST THE START.</span><h2>MORE TOOLS.<br/>MORE MOMENTUM.</h2><p>One place to keep every part of your fitness journey moving.</p></div>
-      <div className="tool-cloud"><div className="tool-tile tile-a"><Trophy/><b>ACHIEVEMENTS</b></div><div className="tool-tile tile-b"><ChartNoAxesCombined/><b>INSIGHTS</b></div><div className="tool-tile tile-c"><Apple/><b>NUTRITION</b></div><div className="tool-tile tile-d"><ClipboardList/><b>ROUTINES</b></div><div className="tool-tile tile-e"><Activity/><b>CHECK-INS</b></div><div className="tool-sheet"><div className="sheet-head">YOUR WEEKLY CHECK-IN <span>•••</span></div><div className="sheet-line"/><div className="sheet-line short"/><div className="sheet-progress"><i/><i/><i/><i/></div><div className="sheet-copy">SMALL STEPS.<br/>BIG CHANGES.</div></div></div>
-    </section>
-
-    <section className="paths section container">
-      <div className="section-heading centered"><div className="eyebrow">YOUR TRAINING. YOUR CHOICE.</div><h2>TWO PATHS.<br/><span>ONE MISSION.</span></h2></div>
-      <div className="path-grid"><article className="path-card"><div className="path-icon"><Dumbbell/></div><div className="eyebrow">THE DIY ROUTE</div><h3>BUILD YOUR OWN.</h3><p>Already have a plan? Make it yours. Create your routines, log your sessions and own your progress.</p><ul><li><Check/> Custom workouts</li><li><Check/> Flexible routines</li><li><Check/> Progress tracking</li></ul><a className="outline-button" href="#plans">CREATE MY PROGRAM <ArrowRight size={14}/></a></article><article className="path-card path-dark"><div className="path-icon"><Zap/></div><div className="eyebrow">THE GUIDED ROUTE</div><h3>FOLLOW MY SYSTEM.</h3><p>Want a clear direction? Follow a structured training system and let every session build on the last.</p><ul><li><Check/> Guided training plans</li><li><Check/> Clear progression</li><li><Check/> Train with purpose</li></ul><a className="light-button btn-rays btn-rays--light" href="#plans">EXPLORE PROGRAMS <ArrowRight size={14}/></a></article></div>
-    </section>
-
-    <section className="reviews section container">
-      <div className="reviews-top"><div><div className="eyebrow">REAL PEOPLE. REAL WORK.</div><h2>MEMBER<br/>REVIEWS.</h2><div className="stars">★★★★★ <small>5.0 / 5 MEMBER RATING</small></div></div><a className="button button-small btn-rays" href="#plans">START YOUR STORY <ArrowRight size={14}/></a></div>
-      <div className="review-grid">{[{name:"ALEX R.",role:"MEMBER",quote:"Finally, a place where I can keep my workouts organised. I know what I'm doing when I walk into the gym."},{name:"JORDAN M.",role:"MEMBER",quote:"Seeing my numbers improve week after week keeps me coming back. Simple, clear and actually useful."},{name:"SAM K.",role:"MEMBER",quote:"I stopped jumping between random plans. Having everything in one place makes staying consistent easier."}].map((r,i)=><article className="review-card" key={r.name}><div className="review-stars">★★★★★</div><p>“{r.quote}”</p><div className="review-person"><span className="review-avatar">{r.name[0]}</span><span><b>{r.name}</b><small>{r.role}</small></span><span className="review-number">0{i+1}</span></div></article>)}</div>
-    </section>
-
-    <section className="pricing section container" id="plans">
-      <div className="section-heading centered"><div className="eyebrow">START WHERE YOU ARE.</div><h2>FREE TO START.<br/><span>PRO TO LEVEL UP.</span></h2><p>Build your foundation. Unlock more when you're ready.</p></div>
-      <div className="price-grid"><article className="price-card"><div className="plan-label">THE STARTING POINT</div><h3>AV FIT <span>FREE</span></h3><p>Everything you need to get moving.</p><div className="price">$0 <small>/ forever</small></div><div className="price-rule"/><ul>{["Workout tracking","Up to 3 custom routines","Basic progress tracking","Training history","Core fitness tools"].map(x=><li key={x}><Check/>{x}</li>)}</ul><a className="outline-button" href="mailto:hello@avfit.app?subject=AV%20FIT%20Free%20Access">START FOR FREE <ArrowRight size={14}/></a><small className="plan-foot">NO CARD REQUIRED</small></article><article className="price-card price-pro"><div className="pro-ribbon">GO FURTHER</div><div className="plan-label">THE FULL EXPERIENCE</div><h3>AV FIT <span>PRO</span></h3><p>For the ones ready to push further.</p><div className="price">$9.99 <small>/ month</small></div><div className="price-rule"/><ul>{["Everything in Free","Unlimited custom routines","Advanced progress insights","Full training history","More tools to stay on track"].map(x=><li key={x}><Check/>{x}</li>)}</ul><a className="light-button btn-rays btn-rays--light" href="mailto:hello@avfit.app?subject=AV%20FIT%20Pro%20Access">EXPLORE PRO <ArrowRight size={14}/></a><small className="plan-foot">CANCEL ANYTIME</small></article></div>
-      <a className="compare-link" href="#comparison">COMPARE ALL FEATURES <ArrowDown size={13}/></a>
-      <div className="comparison" id="comparison"><div className="comparison-title"><span>FEATURE</span><b>FREE</b><b>PRO</b></div>{[["Workout tracking","✓","✓"],["Custom routines","3","UNLIMITED"],["Progress overview","BASIC","ADVANCED"],["Workout history","✓","FULL"],["Extra tools","—","✓"]].map(row=><div className="comparison-row" key={row[0]}><span>{row[0]}</span><b>{row[1]}</b><b>{row[2]}</b></div>)}</div>
-    </section>
-
-    <section className="pocket container"><div className="pocket-icon"><Smartphone size={45}/><span>AV</span></div><div><div className="eyebrow">YOUR TRAINING GOES WITH YOU.</div><h2>YOUR GYM.<br/>IN YOUR POCKET.</h2><p>Pick up where you left off. Your training hub, ready whenever you are.</p></div><a className="button btn-rays" href="#plans">GET STARTED <ArrowRight size={15}/></a></section>
-
-    <section className="faq section container" id="faq"><div className="section-heading centered"><div className="eyebrow">GOOD QUESTIONS. STRAIGHT ANSWERS.</div><h2>FREQUENTLY ASKED<br/><span>QUESTIONS.</span></h2></div><div className="faq-list">{faqs.map(([q,a],i)=><div className={openFaq===i?"faq-item active":"faq-item"} key={q}><button onClick={()=>setOpenFaq(openFaq===i?null:i)} aria-expanded={openFaq===i}><span>{q}</span><ChevronDown size={18}/></button>{openFaq===i&&<p>{a}</p>}</div>)}</div></section>
-
-    <footer className="footer"><div className="container"><div className="footer-main"><div><Brand/><p>Train with purpose.<br/>Progress with confidence.</p></div><div className="footer-links"><div><b>EXPLORE</b><a href="#how">How it works</a><a href="#features">Features</a><a href="#plans">Plans</a></div><div><b>SUPPORT</b><a href="#faq">FAQs</a><a href="mailto:hello@avfit.app">Contact</a><a href="#top">Back to top ↑</a></div></div></div><div className="footer-bottom"><span>© 2026 AV FIT. BUILT FOR PROGRESS.</span><span>MADE TO MOVE YOU. <Dumbbell size={13}/></span></div></div></footer>
-  </main>;
+function Row({a,b}:{a:string;b:string}) { return <div className="r"><span>{a}</span><b>{b}</b></div>; }
+function Brand(){ return <a className="logo" href="#top">AV FIT</a>; }
+export default function Home(){
+ const [menu,setMenu]=useState(false),[active,setActive]=useState(0),[faq,setFaq]=useState<number|null>(0);
+ const current=features[active];
+ return <>
+ <header className="top"><div className="w"><button className="ib mobile-toggle" aria-label="Toggle menu" aria-expanded={menu} onClick={()=>setMenu(!menu)}>☰</button><Brand/><nav className={menu?"menu on":"menu"}>{[["#how","How it works"],["#tools","Features"],["#plans","Pricing"],["#faq","FAQ"]].map(([h,t])=><a key={h} href={h} onClick={()=>setMenu(false)}>{t}</a>)}</nav><a className="btn nav-cta" href="#plans">Get started</a></div></header>
+ <main id="top">
+ <div className="w hero"><span className="kick">Your all-in-one fitness hub</span><h1>Your training.<br/>Your progress.<br/><em>One hub.</em></h1><p className="lead">Build your workouts, track your lifts and see your progress come to life. Everything you need to keep moving forward, in one place.</p><a className="btn" href="#plans">Start training for free →</a><small>No credit card required · Works on any device</small><div className="devs"><div className="scr d"><Row a="Your training" b="Upper A"/><Row a="Bench press" b="80 × 8"/><Row a="Volume" b="12,400 kg"/></div><div className="scr m"><Row a="Set 1" b="70 × 10"/><Row a="Set 2" b="70 × 9"/><Row a="Rest" b="1:58"/></div></div><div className="chk"><span>Free to start</span><span>Any device</span><span>Built for progress</span></div></div>
+ <section id="how"><div className="w how"><div className="fig">SHOW UP.<br/>LEVEL UP.</div><div><span className="kick">A simple system. Real progress.</span><h2>How does it work?</h2><p style={{marginTop:10,color:"var(--navy2)"}}>No guesswork. No scattered notes. Just a simple system to keep your training on track.</p><div className="st">{[["01","Plan it.","Build your own routine or choose a training plan that fits your goals."],["02","Train it.","Log your sets, reps and weights. Focus on showing up and doing the work."],["03","Track it.","Follow your strength, consistency and progress over time."]].map(([n,t,d])=><div className="step-row" key={n}><span className="k">STEP {n}</span><div><h3>{t}</h3><p>{d}</p></div></div>)}</div></div></div></section>
+ <section id="tools"><div className="w c"><span className="kick">Less guessing. More doing.</span><h2>Every tool.<br/><em>One mission.</em></h2><p style={{marginTop:10,color:"var(--navy2)"}}>Everything you need to build a stronger, more consistent you.</p></div><div className="w tool"><div className="tl" role="tablist" aria-label="AV FIT features">{features.map((f,i)=><button key={f[1]} className="ti" role="tab" aria-selected={active===i} onClick={()=>setActive(i)}><span className="ic">{f[0]}</span><div><strong>{f[1]}</strong><span>{f[2]}</span></div></button>)}</div><div className="ph" aria-live="polite"><h4>{current[3][0]}</h4>{current[3][1].map((r:string)=>{const [a,b]=r.split("|");return <Row key={a} a={a} b={b}/>})}</div></div></section>
+ <section><div className="w c"><span className="kick">And that's just the start</span><h2>More tools.<br/><em>More momentum.</em></h2><p style={{marginTop:10,color:"var(--navy2)"}}>One place to keep every part of your fitness journey moving.</p><div className="float"><div className="ph"><Row a="Weekly report" b="This week"/><div className="bar"><i style={{width:"70%"}}/></div><Row a="Workouts" b="18"/></div><span className="tile" style={{"--r":"-6deg",background:"var(--blue)",left:"2%",top:"6%"}}>Body<br/>stats</span><span className="tile" style={{"--r":"5deg",background:"var(--s5)",right:"2%",top:"2%"}}>Insights</span><span className="tile" style={{"--r":"-4deg",background:"var(--s2)",right:"8%",top:"48%"}}>Nutrition</span><span className="tile" style={{"--r":"6deg",background:"var(--s4)",left:"6%",bottom:"8%"}}>Routines</span><span className="tile" style={{"--r":"-5deg",background:"var(--s3)",right:"22%",bottom:0}}>Check-ins</span></div></div></section>
+ <section><div className="w c"><span className="kick">Your training. Your choice.</span><h2>Two paths.<br/><em>One mission.</em></h2><div className="cards" style={{textAlign:"left"}}><article className="card"><span className="ic">▤</span><h3>Build your own.</h3><p>Create your own program, organise your routines and train your way.</p><span className="kick">Free to get started</span><a className="btn o" href="#plans">Create my program</a></article><article className="card dk"><span className="ic">◆</span><h3>Follow a system.</h3><p>Bring structure to your training and build consistency session by session.</p><span className="kick">A clearer way to train</span><a className="btn b" href="#plans">Explore AV FIT</a></article></div></div></section>
+ <section><div className="w c"><span className="kick">Built around your routine</span><h2>Made to keep you<br/><em>moving forward.</em></h2><p style={{marginTop:10,color:"var(--navy2)"}}>Keep your training, routines and progress together instead of jumping between notes and tools.</p></div></section>
+ <section id="plans"><div className="w c"><span className="kick">Start where you are</span><h2>Free to start.<br/><em>Pro to level up.</em></h2><p style={{marginTop:10,color:"var(--navy2)"}}>Build your foundation. Unlock more when you're ready.</p><div className="cards" style={{textAlign:"left"}}><article className="card"><h3>AV FIT Free</h3><p>Everything you need to get moving.</p><div className="big">$0 <small>Free forever</small></div><ul className="t">{["Workout tracking","Up to 3 custom routines","Basic progress tracking","Training history","Core fitness tools"].map(x=><li key={x}>{x}</li>)}</ul><a className="btn o full" href="mailto:hello@avfit.app?subject=AV%20FIT%20Free%20Access">Start for free</a></article><article className="card dk"><span className="badge">PRO</span><h3>AV FIT Pro</h3><p>For the ones ready to push further.</p><div className="big">$9.99 <small>/ month</small></div><ul className="t">{["Everything in Free","More custom routines","Advanced progress insights","More training history","Extra tools to stay on track"].map(x=><li key={x}>{x}</li>)}</ul><a className="btn b full" href="mailto:hello@avfit.app?subject=AV%20FIT%20Pro%20Access">Explore Pro</a></article></div><p style={{marginTop:20,color:"var(--navy2)"}}>Contact AV FIT for current plan and billing details before purchasing.</p></div></section>
+ <section><div className="w"><div className="card ins"><span className="ic">⌂</span><div><span className="kick">Always with you</span><h2 style={{margin:"6px 0 8px",fontSize:"1.8rem"}}>Your gym. In your pocket.</h2><p style={{color:"var(--navy2)"}}>Open AV FIT on your phone or computer and pick up where you left off.</p></div></div></div></section>
+ <section id="faq"><div className="w"><div className="c"><span className="kick">Good questions. Straight answers.</span><h2>Frequently asked<br/><em>questions.</em></h2></div>{faqs.map(([q,a],i)=><details key={q} open={faq===i}><summary onClick={(e)=>{e.preventDefault();setFaq(faq===i?null:i)}}>{q}</summary><p>{a}</p></details>)}</div></section>
+ </main>
+ <footer><div className="w"><div className="fg"><div><Brand/><p style={{marginTop:8,color:"var(--navy2)"}}>Train with purpose.<br/>Progress with confidence.</p></div><div><h4>EXPLORE</h4><a href="#how">How it works</a><a href="#tools">Features</a><a href="#plans">Pricing</a></div><div><h4>SUPPORT</h4><a href="#faq">FAQs</a><a href="mailto:hello@avfit.app">Contact</a><a href="#top">Back to top</a></div></div><p className="footer-note">© 2026 AV FIT. BUILT FOR PROGRESS.</p></div></footer>
+ </>;
 }
