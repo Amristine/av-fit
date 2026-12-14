@@ -72,3 +72,50 @@ footer{background:var(--bg);border-top:3px solid var(--ink);padding:36px 0 24px;
 .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}.fg h4{margin:0 0 8px;font-size:.72rem;letter-spacing:.2em;color:var(--navy2)}.fg a{display:block;padding:3px 0;text-decoration:none;font-weight:600}
 @media(max-width:820px){.how,.tool,.cards,.rv,.pl,.fg{grid-template-columns:1fr}.tile{width:64px;height:64px;font-size:.65rem}section{padding:48px 0}.ins{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Tools section — match supplied reference layout; keep all typography sizes unchanged */
+#tools .tool{grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+#tools .tl{display:grid;gap:18px;align-content:center}
+#tools .ti{
+  display:grid;
+  grid-template-columns:56px minmax(0,1fr);
+  align-items:start;
+  gap:18px;
+  width:100%;
+  padding:12px 16px;
+  border:3px solid transparent;
+  border-radius:24px;
+  background:transparent;
+  box-shadow:none;
+  text-align:left;
+  transition:background .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+#tools .ti:hover{background:color-mix(in srgb,var(--surface) 55%,transparent)}
+#tools .ti[aria-selected="true"]{
+  padding:16px 20px;
+  border:3px solid var(--ink);
+  border-radius:24px;
+  background:var(--surface);
+  box-shadow:8px 8px 0 var(--ink);
+}
+#tools .ti .ic{
+  width:56px;
+  height:56px;
+  border:2px solid var(--ink);
+  border-radius:16px;
+  background:var(--surface);
+  color:var(--navy);
+  display:grid;
+  place-items:center;
+  box-shadow:none;
+}
+#tools .ti[aria-selected="true"] .ic{background:var(--blue);color:#24344d}
+#tools .ti strong{display:block;margin:0 0 7px}
+#tools .ti div>span{display:block;color:var(--navy2)}
+@media(max-width:820px){
+  #tools .tool{grid-template-columns:1fr;gap:26px}
+  #tools .tl{gap:12px}
+  #tools .ti{grid-template-columns:52px minmax(0,1fr);gap:14px;padding:10px 12px}
+  #tools .ti[aria-selected="true"]{padding:14px 16px}
+  #tools .ti .ic{width:52px;height:52px}
+}
