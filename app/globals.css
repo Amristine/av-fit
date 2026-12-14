@@ -72,3 +72,12 @@ footer{background:var(--bg);border-top:3px solid var(--ink);padding:36px 0 24px;
 .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}.fg h4{margin:0 0 8px;font-size:.72rem;letter-spacing:.2em;color:var(--navy2)}.fg a{display:block;padding:3px 0;text-decoration:none;font-weight:600}
 @media(max-width:820px){.how,.tool,.cards,.rv,.pl,.fg{grid-template-columns:1fr}.tile{width:64px;height:64px;font-size:.65rem}section{padding:48px 0}.ins{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Tool icons: white glyphs in rounded icon tiles */
+#tools .ti .ic{
+  border-radius:16px;
+  color:#fff;
+}
+#tools .ti[aria-selected="true"] .ic{
+  color:#fff;
+}
