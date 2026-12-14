@@ -131,7 +131,7 @@ export default function App() {
             <div className="fig">
               <img className="how-standing how-standing-frame frame-one" src="/images/White-Haired%20Anime%20Muscle%20Pose.png" alt="Anime character muscle pose" />
               <img className="how-standing how-standing-frame frame-two" src="/images/anime_dumbbell_character_transparent.png" alt="Anime character holding dumbbells" />
-              <img className="how-pushup" src="/images/White-Haired%20Hero%20Push-Up%20Animation%20(0.5x).gif" alt="Anime character doing push-ups" />
+              <img className="how-pushup" src="/images/anime_pushup_background_removed.gif" alt="Anime character doing push-ups" />
             </div>
             <div>
               <h2>How does it work?</h2>
