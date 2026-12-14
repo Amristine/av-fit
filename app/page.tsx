@@ -1,6 +1,7 @@
 // @ts-nocheck
 "use client";
 import { useEffect, useState } from "react";
+import { Dumbbell, CalendarDays, TrendingUp, Ruler, Pill } from "lucide-react";
 
 
 const Row = ({ a, b }) => (
@@ -11,15 +12,15 @@ const Bar = ({ w }) => (
 );
 
 const TOOLS = [
-  { icon: "▣", title: "Workout tracker", text: "Log every set, rep and weight in one tap, with a rest timer that keeps your music playing.",
+  { icon: Dumbbell, title: "Workout tracker", text: "Log every set, rep and weight in one tap, with a rest timer that keeps your music playing.",
     screen: ["Incline bench press", [["Set 1", "70 × 10"], ["Set 2", "70 × 9"], ["Set 3", "72.5 × 8"], ["Rest", "1:58"]]] },
-  { icon: "▤", title: "Programs & routines", text: "Follow a ready-made program or build your own. Your next workout is always ready.",
+  { icon: CalendarDays, title: "Programs & routines", text: "Follow a ready-made program or build your own. Your next workout is always ready.",
     screen: ["Today: Upper A", [["Bench press", "4 sets"], ["Row", "3 sets"], ["Next: Lower A", "Tomorrow"]]] },
-  { icon: "▲", title: "Progress", text: "Volume, consistency and personal bests, so you can see your training pay off.",
+  { icon: TrendingUp, title: "Progress", text: "Volume, consistency and personal bests, so you can see your training pay off.",
     screen: ["This month", [["Workouts", "14"], ["Volume", "48,200 kg"]], "75%"] },
-  { icon: "◉", title: "Body check-ins", text: "Weight, body fat, measurements and photos, with the trend on one chart.",
+  { icon: Ruler, title: "Body check-ins", text: "Weight, body fat, measurements and photos, with the trend on one chart.",
     screen: ["Check-in", [["Weight", "78.4 kg"], ["Body fat", "15.2%"]], "58%"] },
-  { icon: "✚", title: "Supplements", text: "Tick off your daily stack and get a warning before anything runs out.",
+  { icon: Pill, title: "Supplements", text: "Tick off your daily stack and get a warning before anything runs out.",
     screen: ["Daily stack", [["Creatine", "Taken"], ["Vitamin D", "Taken"], ["Protein", "6 days left"]]] },
 ];
 
@@ -138,7 +139,7 @@ export default function App() {
             <div className="tl" role="tablist" aria-label="Hub tools">
               {TOOLS.map((t, i) => (
                 <button key={t.title} className="ti" role="tab" aria-selected={tool === i} onClick={() => setTool(i)}>
-                  <span className="ic">{t.icon}</span>
+                  <span className="ic" aria-hidden="true"><t.icon size={21} strokeWidth={2.2} /></span>
                   <div><strong>{t.title}</strong><span>{t.text}</span></div>
                 </button>
               ))}
