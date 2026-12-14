@@ -308,3 +308,69 @@ footer{background:var(--bg);border-top:3px solid var(--ink);padding:36px 0 24px;
 @media(prefers-reduced-motion:reduce){
   .desktop-nav a,.desktop-nav a::after,.nav-cta,.mobile-cta,.top .ib,.menu{transition:none}
 }
+
+
+/* Responsive layout fixes across the full landing page */
+html,body{max-width:100%;overflow-x:hidden}
+main,section,.w,.card,.how,.tool,.cards,.pl,.fg{min-width:0}
+img,svg,video,iframe{max-width:100%}
+button,a{overflow-wrap:anywhere}
+.ti>div,.card>*,.ins>div{min-width:0}
+.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{min-width:500px}
+@media(max-width:820px){
+  .how{grid-template-columns:minmax(0,1fr);gap:28px}
+  .how .fig{width:100%;max-width:380px;margin:0 auto}
+  .tool{grid-template-columns:minmax(0,1fr);gap:28px}
+  .tool .ph{width:min(300px,100%);max-width:100%}
+  .cards,.rv,.pl,.fg{grid-template-columns:minmax(0,1fr)}
+  .cards{gap:18px}
+  .pl{gap:18px}
+  .card{width:100%;padding:22px}
+  .ins{grid-template-columns:64px minmax(0,1fr);gap:16px}
+  .ins .ic{width:60px;height:60px}
+  .st{grid-template-columns:54px minmax(0,1fr);gap:8px 12px}
+  .devs{width:100%;align-items:stretch;gap:10px}
+  .scr.d{width:auto;min-width:0;flex:1}
+  .scr.m{width:auto;min-width:0;flex:0 0 clamp(104px,34vw,150px)}
+  .float{width:100%;min-height:360px;overflow:hidden}
+  .float .ph{width:min(190px,48vw);min-height:280px}
+  .tile{width:clamp(54px,16vw,64px);height:clamp(54px,16vw,64px);font-size:.65rem}
+  section{padding:48px 0}
+}
+@media(max-width:520px){
+  .w{padding-left:16px;padding-right:16px}
+  section{padding:40px 0}
+  .hero{padding-top:34px;gap:15px}
+  .hero .lead{max-width:100%}
+  .hero .btn{width:100%;min-width:0;padding-left:14px;padding-right:14px}
+  .devs{gap:8px}
+  .scr{padding:8px}
+  .scr.m{flex-basis:108px}
+  .chk{gap:10px 18px}
+  .st{grid-template-columns:44px minmax(0,1fr);gap:8px 10px}
+  .ti{min-width:0}
+  #tools .ti{padding:14px 12px}
+  #tools .ti[aria-selected="true"]{padding:14px 12px}
+  #tools .ti .ic{width:42px;height:42px;flex:0 0 42px}
+  .card{padding:20px 18px}
+  .ins{grid-template-columns:1fr;gap:12px}
+  .ins .ic{width:54px;height:54px}
+  .float{min-height:330px}
+  .float .ph{width:164px;min-height:250px;padding:14px 10px}
+  .float .tile{width:56px;height:56px;font-size:.58rem}
+  .fg{gap:22px}
+  .pb{width:100%;padding:18px 14px}
+  .tw{margin-left:0;margin-right:0}
+  summary{padding:14px 16px}
+  details p{padding:0 16px 16px}
+}
+@media(max-width:360px){
+  .w{padding-left:12px;padding-right:12px}
+  .logo{font-size:1rem}
+  .top .nav-inner{gap:8px}
+  .top .ib{width:38px;height:38px}
+  .scr.m{flex-basis:96px}
+  .r{padding:5px 6px;font-size:.75rem}
+  .float .tile{width:50px;height:50px}
+}
