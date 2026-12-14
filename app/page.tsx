@@ -128,7 +128,10 @@ export default function App() {
 
         <section id="how">
           <div className="w how">
-            <div className="fig">Add your own illustration here</div>
+            <div className="fig how-art" aria-label="AV FIT workout illustrations">
+              <img className="how-art-standing" src="/images/Muscular%20Anime%20Boxer%20with%20Dumbbells.png" alt="Muscular character holding dumbbells" />
+              <img className="how-art-pushup" src="/images/White-Haired%20Hero%20Push-Up%20Animation%20(0.5x).gif" alt="Character demonstrating a push-up" />
+            </div>
             <div>
               <h2>How does it work?</h2>
               <p style={{ marginTop: 10, color: "var(--navy2)" }}>No gimmicks. No confusion. Just a clear system for building muscle.</p>
