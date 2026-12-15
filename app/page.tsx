@@ -114,14 +114,18 @@ export default function App() {
 
       <main id="top">
         <div className="w hero">
-          <span className="kick">Your fitness command center</span>
-          <h1>Your training.<br />Your progress.<br /><em>One hub.</em></h1>
-          <p className="lead">Build your workouts, track your lifts, manage your nutrition and see yourself getting stronger. Everything you need to transform your physique, in one place.</p>
-          <a className="btn" href="#plans">Start training for free →</a>
-          <small>No credit card required · No download needed</small>
-          <div className="devs" aria-hidden="true">
-            <div className="scr d"><Row a="Ready to train?" b="Upper A" /><Row a="Bench press" b="80×8" /><Row a="Volume" b="12,400" /></div>
-            <div className="scr m"><Row a="Set 1" b="70×10" /><Row a="Set 2" b="70×9" /><Row a="Rest" b="1:58" /></div>
+          <div className="hero-grid">
+            <div className="hero-copy">
+              <span className="kick">Your fitness command center</span>
+              <h1>Your training.<br />Your progress.<br /><em>One hub.</em></h1>
+              <p className="lead">Build your workouts, track your lifts, manage your nutrition and see yourself getting stronger. Everything you need to transform your physique, in one place.</p>
+              <a className="btn" href="#plans">Start training for free →</a>
+              <small>No credit card required · No download needed</small>
+            </div>
+            <div className="hero-devices" aria-label="AV FIT workout dashboard previews">
+              <img className="hero-monitor" src="/images/Transparent%20Fitness%20Dashboard%20Cutout.png" alt="AV FIT workout dashboard displayed on a desktop monitor" />
+              <img className="hero-phone" src="/images/Anime%20Fitness%20Dashboard%20Phone%20Mockup.png" alt="AV FIT workout dashboard on a phone" />
+            </div>
           </div>
           <div className="chk"><span>Free to start</span><span>Any device</span><span>No credit card</span></div>
         </div>
