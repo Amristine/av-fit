@@ -2,6 +2,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Dumbbell, ClipboardList, ChartNoAxesColumnIncreasing, UserRound, Pill, Menu as MenuIcon, X, Sun, Moon, Utensils, Zap } from "lucide-react";
+import ProgramCheckout from "./components/ProgramCheckout";
 
 
 const Row = ({ a, b }) => (
@@ -34,8 +35,8 @@ const FAQS = [
   ["What is AV FIT?", "Your space to plan training, log workouts and track progress from any device."],
   ["Is it an app?", "AV FIT runs in your browser, so there is nothing to download. It works on phones and computers."],
   ["How do I access it?", "Open AV FIT in your browser and use the available features."],
-  ["Can I use it for free?", "AV FIT has a free starting option. Pro plan details will be shared when confirmed."],
-  ["What is Pro?", "Pro plan features and availability will be announced here when confirmed."],
+  ["How much does the 60-day program cost?", "The current introductory checkout price is ₹1 for Indian customers. International PayPal checkout is currently set to US$0.01."],
+  ["Is this a recurring subscription?", "No. The 60-day AV FIT training program is a one-time payment."],
 ];
 
 const COMPARE = [
@@ -90,12 +91,12 @@ export default function App() {
         <div className="w nav-inner">
           <a className="logo" href="#top" onClick={() => setMenu(false)}>AV FIT<span className="logo-dot">.</span></a>
           <nav className="desktop-nav" aria-label="Main navigation">
-            { [["#how", "How it works"], ["#tools", "Tools"], ["#plans", "Pricing"], ["#faq", "FAQ"]].map(([h, l]) => (
+            { [["#how", "How it works"], ["#tools", "Tools"], ["#program", "Pricing"], ["#faq", "FAQ"]].map(([h, l]) => (
               <a key={h} href={h}>{l}</a>
             ))}
           </nav>
           <div className="nav-actions">
-            <a className="nav-cta" href="#plans">Get started <span aria-hidden="true">↗</span></a>
+            <a className="nav-cta" href="#program">Get started <span aria-hidden="true">↗</span></a>
             <button className="ib theme-toggle" aria-label="Toggle theme" onClick={toggleTheme}>
               {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
             </button>
@@ -105,10 +106,10 @@ export default function App() {
           </div>
         </div>
         <nav className={"menu" + (menu ? " on" : "")} aria-label="Mobile navigation">
-          { [["#how", "How it works"], ["#tools", "Tools"], ["#plans", "Pricing"], ["#faq", "FAQ"]].map(([h, l]) => (
+          { [["#how", "How it works"], ["#tools", "Tools"], ["#program", "Pricing"], ["#faq", "FAQ"]].map(([h, l]) => (
             <a key={h} href={h} onClick={() => setMenu(false)}>{l}<span aria-hidden="true">↗</span></a>
           ))}
-          <a className="mobile-cta" href="#plans" onClick={() => setMenu(false)}>Get started <span aria-hidden="true">→</span></a>
+          <a className="mobile-cta" href="#program" onClick={() => setMenu(false)}>Get started <span aria-hidden="true">→</span></a>
         </nav>
       </header>
 
@@ -119,7 +120,7 @@ export default function App() {
               <span className="kick">Your fitness command center</span>
               <h1>Your training.<br />Your progress.<br /><em>One hub.</em></h1>
               <p className="lead">Build your workouts, track your lifts, manage your nutrition and see yourself getting stronger. Everything you need to transform your physique, in one place.</p>
-              <a className="btn" href="#plans">Start training for free →</a>
+              <a className="btn" href="#program">Start the 60-day program →</a>
             </div>
             <div className="hero-devices" aria-label="AV FIT workout dashboard previews">
               <img className="hero-monitor" src="/images/Transparent%20Fitness%20Dashboard%20Cutout.png" alt="AV FIT workout dashboard displayed on a desktop monitor" />
@@ -192,13 +193,13 @@ export default function App() {
                 <span className="ic">▤</span><h3>Build your own.</h3>
                 <p>Already have a routine? Create your own program and train your way.</p>
                 <span className="kick">Free to get started</span>
-                <a className="btn o" href="#plans">Create my program</a>
+                <a className="btn o" href="#program">Create my program</a>
               </div>
               <div className="card dk">
                 <span className="ic">◆</span><h3>Follow our system.</h3>
                 <p>Get a complete training system and follow it directly inside the hub.</p>
                 <span className="kick" style={{ color: "var(--blue)" }}>Pro included for a limited time</span>
-                <a className="btn b" href="#plans">Explore programs</a>
+                <a className="btn b" href="#program">Explore programs</a>
               </div>
             </div>
           </div>
@@ -216,6 +217,8 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        <ProgramCheckout />
 
         <section id="faq">
           <div className="w">
