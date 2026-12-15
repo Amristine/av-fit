@@ -5,6 +5,17 @@ import { Dumbbell, ClipboardList, ChartNoAxesColumnIncreasing, UserRound, Pill, 
 import ProgramCheckout from "./components/ProgramCheckout";
 
 
+const TOOLS = [
+  { icon: ClipboardList, title: "Programs & routines", text: "Follow a personalised program made for you. Your next workout is always ready.",
+    screen: ["Today: Upper A", [["Bench press", "4 sets"], ["Row", "3 sets"], ["Next: Lower A", "Tomorrow"]] ] },
+  { icon: ChartNoAxesColumnIncreasing, title: "Progress", text: "Volume, consistency and personal bests, so you can see your training pay off.",
+    screen: ["This month", [["Workouts", "14"], ["Volume", "48,200 kg"]], "75%"] },
+  { icon: UserRound, title: "Body check-ins", text: "Weight, body fat, measurements and photos, with the trend on one chart.",
+    screen: ["Check-in", [["Weight", "78.4 kg"], ["Body fat", "15.2%"]], "58%"] },
+  { icon: Pill, title: "Supplements", text: "Tick off your daily stack and get a warning before anything runs out.",
+    screen: ["Daily stack", [["Creatine", "Taken"], ["Vitamin D", "Taken"], ["Protein", "6 days left"]]] },
+];
+
 const Row = ({ a, b }) => (
   <div className="r"><span>{a}</span><b>{b}</b></div>
 );
