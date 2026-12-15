@@ -204,50 +204,6 @@ export default function App() {
           </div>
         </section>
 
-        <section id="plans">
-          <div className="w c">
-            <h2>Free to start.<br />Pro to level up.</h2>
-            <div className="cards" style={{ textAlign: "left" }}>
-              <div className="card">
-                <h3>AV FIT</h3><p>Everything you need to get started.</p>
-                <div className="big">$0 <small style={{ font: "600 1rem var(--f)" }}>Free forever</small></div>
-                <ul className="t">{["Unlimited workouts", "Calorie and macro targets", "3 custom routines", "Basic progress tracking", "Achievements"].map((x) => <li key={x}>{x}</li>)}</ul>
-                <a className="btn o full" href="#">Start for free</a>
-              </div>
-              <div className="card dk">
-                <span className="badge">PRO</span>
-                <h3>AV FIT Pro</h3><p>Unlock your full training potential.</p>
-                <div className="big">{price} <small style={{ font: "600 1rem var(--f)" }}>/ month</small></div>
-                <ul className="t">{["Everything in Free", "Unlimited custom routines", "Advanced progress tracking", "Full workout history", "Supplement tracker", "Progress photos"].map((x) => <li key={x}>{x}</li>)}</ul>
-                <a className="btn b full" href="#">Explore Pro</a>
-              </div>
-            </div>
-
-            <p style={{ marginTop: 22, fontWeight: 800 }}>Compare all features ↓</p>
-            <div className="tw" style={{ textAlign: "left" }}>
-              <table>
-                <thead><tr><th>Feature</th><th>Free</th><th>Pro</th></tr></thead>
-                <tbody>{COMPARE.map(([f, a, b]) => <tr key={f}><td>{f}</td><td>{a}</td><td>{b}</td></tr>)}</tbody>
-              </table>
-            </div>
-
-            <h2 style={{ marginTop: 56, fontSize: "clamp(1.5rem,3.4vw,2.2rem)" }}>Choose your Pro plan</h2>
-            <div className="pl">
-              {PLANS.map((p) => (
-                <button key={p.id} className="pb" aria-pressed={plan === p.id} onClick={() => setPlan(p.id)}>
-                  {p.best && <em>BEST VALUE</em>}
-                  <span className="ic">{p.icon}</span>
-                  <span className="kick">{p.name}</span>
-                  <strong>{p.price}</strong>
-                  <span>{p.sub}</span>
-                  <b>{p.note}</b>
-                </button>
-              ))}
-            </div>
-            <p style={{ marginTop: 20, color: "var(--navy2)" }}>Pro pricing, billing and trial details have not been published yet.</p>
-          </div>
-        </section>
-
         <section>
           <div className="w">
             <div className="card ins">
