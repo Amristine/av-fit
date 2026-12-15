@@ -1,7 +1,7 @@
 // @ts-nocheck
 "use client";
 import { useEffect, useState } from "react";
-import { Dumbbell, ClipboardList, ChartNoAxesColumnIncreasing, UserRound, Pill, Menu as MenuIcon, X, Sun, Moon } from "lucide-react";
+import { Dumbbell, ClipboardList, ChartNoAxesColumnIncreasing, UserRound, Pill, Menu as MenuIcon, X, Sun, Moon, Utensils, Zap } from "lucide-react";
 
 
 const Row = ({ a, b }) => (
@@ -126,7 +126,7 @@ export default function App() {
               <img className="hero-phone" src="/images/Anime%20Fitness%20Dashboard%20Phone%20Mockup.png" alt="AV FIT workout dashboard on a phone" />
             </div>
           </div>
-          <div className="chk"><span>Free to start</span><span>Any device</span><span>No credit card</span></div>
+          <div className="chk"><span><Dumbbell size={18} strokeWidth={2.2} aria-hidden="true" />No Gym Needed</span><span><Utensils size={18} strokeWidth={2.2} aria-hidden="true" />Training + Nutrition</span><span><Zap size={18} strokeWidth={2.2} aria-hidden="true" />Instant Access</span></div>
         </div>
 
         <section id="how">
