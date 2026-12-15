@@ -132,11 +132,11 @@ button,a{overflow-wrap:anywhere}
 .hero-copy h1{font-size:clamp(2.4rem,4.6vw,3.8rem);line-height:1.02}
 .hero-copy .lead{max-width:34rem;margin:26px 0 30px;color:var(--navy2);font-size:1.12rem;line-height:1.65}
 .hero-copy small{display:block;margin-top:16px;color:var(--navy2)}
-.hero-devices{position:relative;width:100%;aspect-ratio:1/.72;margin-top:6px;min-width:0}
+.hero-devices{position:relative;width:100%;aspect-ratio:1/.6;margin-top:6px;min-width:0}
 .hero-devices::after{content:"";position:absolute;left:8%;right:4%;bottom:-3%;height:9%;background:radial-gradient(ellipse at center,rgba(44,58,82,.22),transparent 70%);filter:blur(7px);z-index:0}
 .hero-devices img{position:absolute;height:auto;max-width:none;z-index:1;object-fit:contain}
-.hero-monitor{left:0;top:2%;width:82%}
-.hero-phone{right:0;bottom:1%;width:36%}
+.hero-monitor{left:0;top:2%;width:78%}
+.hero-phone{right:0;bottom:2%;width:35%}
 .hero .chk{justify-content:center;margin:38px 0 0;padding:20px 0 26px;border-top:1px solid var(--line);gap:14px 34px}
 @media(max-width:860px){
   .hero{padding-top:40px;text-align:center}
@@ -150,7 +150,7 @@ button,a{overflow-wrap:anywhere}
 }
 @media(max-width:520px){
   .hero{padding-left:16px;padding-right:16px}
-  .hero-devices{aspect-ratio:1/.78}
-  .hero-monitor{width:86%}
-  .hero-phone{width:39%}
+  .hero-devices{aspect-ratio:1/.6}
+  .hero-monitor{width:78%}
+  .hero-phone{width:35%}
 }
