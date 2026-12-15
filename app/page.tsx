@@ -140,9 +140,10 @@ export default function App() {
               <h2>How does it work?</h2>
               <p style={{ marginTop: 10, color: "var(--navy2)" }}>No gimmicks. No confusion. Just a clear system for building muscle.</p>
               <div className="st">
-                {[["01", "Plan it.", "Create your own program or follow a ready-made training plan."],
-                  ["02", "Train it.", "Log your sets, reps and weights. Focus on your workout."],
-                  ["03", "Track it.", "See your strength, physique and consistency improve over time."]].map(([n, t, p]) => (
+                {[["01", "FIND YOUR RANK", "Take the Day One Ranking Trial and see exactly where you stand."],
+                  ["02", "CHOOSE YOUR PATH", "Pick the training schedule you’ll keep consistently — 3 days or 5 days."],
+                  ["03", "FOLLOW YOUR PATH", "Open the workout and do what it says. Every exercise, set and rest time is already planned."],
+                  ["04", "RISE", "Retest at the end of your 60 days and see how strong you’ve become."]].map(([n, t, p]) => (
                   <Step key={n} n={n} title={t} text={p} />
                 ))}
               </div>
