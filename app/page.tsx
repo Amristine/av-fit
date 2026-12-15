@@ -184,26 +184,7 @@ export default function App() {
           </div>
         </section>
 
-        <section>
-          <div className="w c">
-            <span className="kick">Your training. Your choice.</span>
-            <h2 style={{ marginTop: 8 }}>Two paths. <em>One mission.</em></h2>
-            <div className="cards" style={{ textAlign: "left" }}>
-              <div className="card">
-                <span className="ic">▤</span><h3>Build your own.</h3>
-                <p>Already have a routine? Create your own program and train your way.</p>
-                <span className="kick">Free to get started</span>
-                <a className="btn o" href="#program">Create my program</a>
-              </div>
-              <div className="card dk">
-                <span className="ic">◆</span><h3>Follow our system.</h3>
-                <p>Get a complete training system and follow it directly inside the hub.</p>
-                <span className="kick" style={{ color: "var(--blue)" }}>Pro included for a limited time</span>
-                <a className="btn b" href="#program">Explore programs</a>
-              </div>
-            </div>
-          </div>
-        </section>
+
 
         <section>
           <div className="w">
