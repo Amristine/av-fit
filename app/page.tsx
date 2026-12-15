@@ -170,19 +170,7 @@ export default function App() {
           </div>
         </section>
 
-        <section>
-          <div className="w c">
-            <h2>And that’s just the start. More Pro features are coming.</h2>
-            <div className="float">
-              <div className="ph" aria-hidden="true"><Row a="Monthly report" b="May" /><Bar w="70%" /><Row a="Workouts" b="18" /></div>
-              <span className="tile" style={{ "--r": "-6deg", background: "var(--blue)", left: "2%", top: "6%" }}>Body<br />stats</span>
-              <span className="tile" style={{ "--r": "5deg", background: "var(--s5)", right: "2%", top: "2%" }}>Monthly<br />reports</span>
-              <span className="tile" style={{ "--r": "-4deg", background: "var(--s2)", right: "8%", top: "48%" }}>Supple-<br />ments</span>
-              <span className="tile" style={{ "--r": "6deg", background: "var(--s4)", left: "6%", bottom: "8%" }}>Recipes</span>
-              <span className="tile" style={{ "--r": "-5deg", background: "var(--s3)", right: "22%", bottom: 0 }}>Custom<br />exercises</span>
-            </div>
-          </div>
-        </section>
+
 
 
 
