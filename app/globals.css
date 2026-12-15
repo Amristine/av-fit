@@ -154,3 +154,8 @@ button,a{overflow-wrap:anywhere}
   .hero-monitor{width:78%}
   .hero-phone{width:35%}
 }
+
+/* Hero benefit items with clear feature icons. */
+.hero .chk span{display:inline-flex;align-items:center;gap:9px}
+.hero .chk span::before{content:none}
+.hero .chk span svg{flex:none;color:var(--navy)}
