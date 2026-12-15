@@ -122,7 +122,7 @@ button,a{overflow-wrap:anywhere}
 #how .fig .how-pushup{position:absolute;left:44%;bottom:10%;width:56%;height:auto;max-width:none;object-fit:contain}
 
 /* Give each How It Works step more breathing room. */
-#how .st{row-gap:16px;column-gap:18px}
+#how .st{row-gap:22px;column-gap:20px}
 
 /* Hero section: copy alongside the supplied desktop and phone dashboard artwork. */
 .hero{max-width:1408px;padding:56px 24px 0;display:block;text-align:left}
