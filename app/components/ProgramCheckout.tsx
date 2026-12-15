@@ -15,6 +15,31 @@ export default function ProgramCheckout() {
   const [busy, setBusy] = useState(false);
   const paypalClientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
 
+  function mountPayPal() {
+    if (!window.paypal || document.getElementById("paypal-button-container")?.dataset.ready) return;
+    const container = document.getElementById("paypal-button-container");
+    if (!container) return;
+    container.dataset.ready = "true";
+    window.paypal.Buttons({
+      createOrder: async () => {
+        const response = await fetch("/api/paypal/order", { method: "POST" });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Could not create PayPal order.");
+        return data.orderId;
+      },
+      onApprove: async (data: { orderID: string }) => {
+        setBusy(true);
+        try {
+          const response = await fetch("/api/paypal/capture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ orderId: data.orderID }) });
+          const result = await response.json();
+          setMessage(response.ok && result.verified ? "Payment verified. Thank you for purchasing AV FIT!" : (result.error || "PayPal payment verification failed."));
+        } catch { setMessage("PayPal payment could not be verified."); }
+        finally { setBusy(false); }
+      },
+      onError: () => setMessage("PayPal checkout could not be completed. Please try again."),
+    }).render("#paypal-button-container");
+  }
+
   async function startRazorpay() {
     setBusy(true); setMessage("");
     try {
@@ -41,7 +66,7 @@ export default function ProgramCheckout() {
   return (
     <section id="program">
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
-      {paypalClientId && <Script src={`https://www.paypal.com/sdk/js?client-id=${paypalClientId}&currency=USD&intent=capture`} strategy="afterInteractive" />}
+      {paypalClientId && <Script src={`https://www.paypal.com/sdk/js?client-id=${paypalClientId}&currency=USD&intent=capture`} strategy="afterInteractive" onLoad={mountPayPal} />}
       <div className="w c">
         <span className="kick">60 days. One clear plan.</span>
         <h2 style={{ marginTop: 8 }}>Start your AV FIT <em>training program.</em></h2>
