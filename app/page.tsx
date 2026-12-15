@@ -67,7 +67,7 @@ function ToolScreen({ tool }) {
 
 export default function App() {
   const [menu, setMenu] = useState(false);
-  const [theme, setTheme] = useState(null); // null = follow the device
+  const [theme, setTheme] = useState("light"); // Light mode by default
   const [tool, setTool] = useState(0);
   const [plan, setPlan] = useState("y");
 
