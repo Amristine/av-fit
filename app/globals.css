@@ -72,245 +72,35 @@ footer{background:var(--bg);border-top:3px solid var(--ink);padding:36px 0 24px;
 .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}.fg h4{margin:0 0 8px;font-size:.72rem;letter-spacing:.2em;color:var(--navy2)}.fg a{display:block;padding:3px 0;text-decoration:none;font-weight:600}
 @media(max-width:820px){.how,.tool,.cards,.rv,.pl,.fg{grid-template-columns:1fr}.tile{width:64px;height:64px;font-size:.65rem}section{padding:48px 0}.ins{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-
-/* Tool icons: white glyphs in rounded icon tiles */
-#tools .ti .ic{
-  border-radius:16px;
-  color:#fff;
-}
-#tools .ti[aria-selected="true"] .ic{
-  color:#fff;
-}
-
-
-/* Tools section adapted from the supplied Hero Hub CSS.
-   Preserve AV FIT typography sizes; only layout, spacing, borders and icon tiles are styled here. */
-#tools .tool{
-  grid-template-columns:minmax(0,1fr) auto;
-  align-items:center;
-  gap:40px 64px;
-  margin-top:44px;
-}
+#tools .ti .ic{border-radius:16px;color:#fff}
+#tools .ti[aria-selected="true"] .ic{color:#fff}
+#tools .tool{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px 64px;margin-top:44px}
 #tools .tl{display:grid;gap:12px}
-#tools .ti{
-  display:flex;
-  align-items:flex-start;
-  gap:16px;
-  width:100%;
-  padding:16px 18px;
-  border:3px solid transparent;
-  border-radius:20px;
-  color:var(--navy);
-  background:transparent;
-  font:inherit;
-  text-align:left;
-  cursor:pointer;
-  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease;
-}
+#tools .ti{display:flex;align-items:flex-start;gap:16px;width:100%;padding:16px 18px;border:3px solid transparent;border-radius:20px;color:var(--navy);background:transparent;font:inherit;text-align:left;cursor:pointer;transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
 #tools .ti:hover{background:rgba(255,255,255,.45)}
-#tools .ti[aria-selected="true"]{
-  border-color:var(--ink);
-  background:var(--surface);
-  box-shadow:5px 5px 0 var(--ink);
-}
+#tools .ti[aria-selected="true"]{border-color:var(--ink);background:var(--surface);box-shadow:5px 5px 0 var(--ink)}
 #tools .ti:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
-#tools .ti .ic{
-  display:grid;
-  place-items:center;
-  flex:none;
-  width:46px;
-  height:46px;
-  border:2px solid var(--ink);
-  border-radius:14px;
-  color:#fff;
-  background:var(--blue);
-}
+#tools .ti .ic{display:grid;place-items:center;flex:none;width:46px;height:46px;border:2px solid var(--ink);border-radius:14px;color:#fff;background:var(--blue)}
 #tools .ti .ic svg{width:24px;height:24px}
 #tools .ti strong{display:block}
 #tools .ph{width:300px;margin:0 auto}
-@media(max-width:820px){
-  #tools .tool{grid-template-columns:1fr;gap:28px}
-  #tools .tl{
-    display:flex;
-    gap:10px;
-    margin:0 -16px;
-    padding:4px 16px 8px;
-    overflow-x:auto;
-    scrollbar-width:none;
-  }
-  #tools .tl::-webkit-scrollbar{display:none}
-  #tools .ti{
-    flex:none;
-    align-items:center;
-    width:auto;
-    padding:10px 14px;
-    border-radius:999px;
-  }
-  #tools .ti[aria-selected="true"]{box-shadow:3px 3px 0 var(--ink)}
-  #tools .ti .ic{width:34px;height:34px;border-radius:50%}
-  #tools .ti .ic svg{width:18px;height:18px}
-  #tools .ti div>span{display:none}
-  #tools .ph{width:min(300px,78vw);margin:0 auto}
-}
-
-
-/* Mobile: keep the tools list vertically stacked, matching desktop */
-@media(max-width:820px){
-  #tools .tl{
-    display:grid;
-    gap:12px;
-    margin:0;
-    padding:0;
-    overflow:visible;
-  }
-  #tools .ti{
-    display:flex;
-    flex:initial;
-    align-items:flex-start;
-    width:100%;
-    padding:16px 18px;
-    border-radius:20px;
-  }
-  #tools .ti[aria-selected="true"]{
-    padding:16px 18px;
-    border-radius:20px;
-    box-shadow:5px 5px 0 var(--ink);
-  }
-  #tools .ti .ic{
-    width:46px;
-    height:46px;
-    border-radius:14px;
-  }
-  #tools .ti .ic svg{width:24px;height:24px}
-  #tools .ti div>span{display:block}
-}
-
-
-/* Refined responsive AV FIT navigation — retain existing type scale */
-.top{
-  position:sticky;
-  top:0;
-  z-index:30;
-  background:color-mix(in srgb,var(--page) 90%,transparent);
-  -webkit-backdrop-filter:blur(16px);
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);
-}
-.top .nav-inner{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:24px;
-  min-height:76px;
-  height:auto;
-}
-.top .logo{flex:none;letter-spacing:.04em}
-.logo-dot{color:var(--blue)}
-.desktop-nav{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:clamp(18px,3vw,34px);
-  margin-left:auto;
-  margin-right:auto;
-}
-.desktop-nav a{
-  position:relative;
-  padding:10px 0;
-  color:var(--navy2);
-  font-weight:700;
-  text-decoration:none;
-  transition:color .18s ease;
-}
-.desktop-nav a::after{
-  content:"";
-  position:absolute;
-  left:0;
-  right:100%;
-  bottom:3px;
-  height:2px;
-  background:var(--navy);
-  transition:right .18s ease;
-}
-.desktop-nav a:hover{color:var(--navy)}
-.desktop-nav a:hover::after{right:0}
+@media(max-width:820px){#tools .tool{grid-template-columns:1fr;gap:28px}#tools .tl{display:flex;gap:10px;margin:0 -16px;padding:4px 16px 8px;overflow-x:auto;scrollbar-width:none}#tools .tl::-webkit-scrollbar{display:none}#tools .ti{flex:none;align-items:center;width:auto;padding:10px 14px;border-radius:999px}#tools .ti[aria-selected="true"]{box-shadow:3px 3px 0 var(--ink)}#tools .ti .ic{width:34px;height:34px;border-radius:50%}#tools .ti .ic svg{width:18px;height:18px}#tools .ti div>span{display:none}#tools .ph{width:min(300px,78vw);margin:0 auto}}
+@media(max-width:820px){#tools .tl{display:grid;gap:12px;margin:0;padding:0;overflow:visible}#tools .ti{display:flex;flex:initial;align-items:flex-start;width:100%;padding:16px 18px;border-radius:20px}#tools .ti[aria-selected="true"]{padding:16px 18px;border-radius:20px;box-shadow:5px 5px 0 var(--ink)}#tools .ti .ic{width:46px;height:46px;border-radius:14px}#tools .ti .ic svg{width:24px;height:24px}#tools .ti div>span{display:block}}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--page) 90%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.top .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px;height:auto}
+.top .logo{flex:none;letter-spacing:.04em}.logo-dot{color:var(--blue)}
+.desktop-nav{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,34px);margin-left:auto;margin-right:auto}
+.desktop-nav a{position:relative;padding:10px 0;color:var(--navy2);font-weight:700;text-decoration:none;transition:color .18s ease}
+.desktop-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:3px;height:2px;background:var(--navy);transition:right .18s ease}
+.desktop-nav a:hover{color:var(--navy)}.desktop-nav a:hover::after{right:0}
 .nav-actions{display:flex;align-items:center;gap:10px;flex:none}
-.nav-cta,.mobile-cta{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  min-height:42px;
-  padding:0 18px;
-  border:2px solid var(--ink);
-  border-radius:999px;
-  background:var(--deep);
-  color:var(--deept);
-  font-weight:800;
-  text-decoration:none;
-  box-shadow:3px 3px 0 var(--ink);
-  transition:transform .15s ease,box-shadow .15s ease;
-}
+.nav-cta,.mobile-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;background:var(--deep);color:var(--deept);font-weight:800;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease}
 .nav-cta:hover,.mobile-cta:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
-.top .ib{
-  display:grid;
-  place-items:center;
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  transition:background .15s ease,transform .15s ease;
-}
+.top .ib{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;transition:background .15s ease,transform .15s ease}
 .top .ib:hover{background:var(--blue);transform:translateY(-1px)}
-.menu-toggle{display:none!important}
-.menu{display:none}
-@media(max-width:760px){
-  .top .nav-inner{min-height:66px;gap:12px}
-  .desktop-nav,.nav-cta{display:none}
-  .menu-toggle{display:grid!important}
-  .nav-actions{margin-left:auto}
-  .menu{
-    position:absolute;
-    top:100%;
-    left:0;
-    right:0;
-    display:grid;
-    gap:0;
-    padding:8px 20px 18px;
-    background:var(--surface);
-    border-bottom:2px solid var(--ink);
-    box-shadow:0 12px 22px rgba(17,24,39,.12);
-    opacity:0;
-    visibility:hidden;
-    transform:translateY(-8px);
-    transition:opacity .18s ease,transform .18s ease,visibility .18s ease;
-  }
-  .menu.on{opacity:1;visibility:visible;transform:translateY(0)}
-  .menu a{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:14px 4px;
-    border-bottom:1px solid var(--line);
-    color:var(--navy);
-    font-weight:800;
-    text-decoration:none;
-  }
-  .menu .mobile-cta{
-    justify-content:center;
-    margin-top:14px;
-    padding:0 18px;
-    border:2px solid var(--ink);
-    background:var(--deep);
-    color:var(--deept);
-    box-shadow:3px 3px 0 var(--ink);
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  .desktop-nav a,.desktop-nav a::after,.nav-cta,.mobile-cta,.top .ib,.menu{transition:none}
-}
-
-
-/* Responsive layout fixes across the full landing page */
+.menu-toggle{display:none!important}.menu{display:none}
+@media(max-width:760px){.top .nav-inner{min-height:66px;gap:12px}.desktop-nav,.nav-cta{display:none}.menu-toggle{display:grid!important}.nav-actions{margin-left:auto}.menu{position:absolute;top:100%;left:0;right:0;display:grid;gap:0;padding:8px 20px 18px;background:var(--surface);border-bottom:2px solid var(--ink);box-shadow:0 12px 22px rgba(17,24,39,.12);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .18s ease,transform .18s ease,visibility .18s ease}.menu.on{opacity:1;visibility:visible;transform:translateY(0)}.menu a{display:flex;align-items:center;justify-content:space-between;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--navy);font-weight:800;text-decoration:none}.menu .mobile-cta{justify-content:center;margin-top:14px;padding:0 18px;border:2px solid var(--ink);background:var(--deep);color:var(--deept);box-shadow:3px 3px 0 var(--ink)}}
+@media(prefers-reduced-motion:reduce){.desktop-nav a,.desktop-nav a::after,.nav-cta,.mobile-cta,.top .ib,.menu{transition:none}}
 html,body{max-width:100%;overflow-x:hidden}
 main,section,.w,.card,.how,.tool,.cards,.pl,.fg{min-width:0}
 img,svg,video,iframe{max-width:100%}
@@ -318,110 +108,15 @@ button,a{overflow-wrap:anywhere}
 .ti>div,.card>*,.ins>div{min-width:0}
 .tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tw table{min-width:500px}
-@media(max-width:820px){
-  .how{grid-template-columns:minmax(0,1fr);gap:28px}
-  .how .fig{width:100%;max-width:380px;margin:0 auto}
-  .tool{grid-template-columns:minmax(0,1fr);gap:28px}
-  .tool .ph{width:min(300px,100%);max-width:100%}
-  .cards,.rv,.pl,.fg{grid-template-columns:minmax(0,1fr)}
-  .cards{gap:18px}
-  .pl{gap:18px}
-  .card{width:100%;padding:22px}
-  .ins{grid-template-columns:64px minmax(0,1fr);gap:16px}
-  .ins .ic{width:60px;height:60px}
-  .st{grid-template-columns:54px minmax(0,1fr);gap:8px 12px}
-  .devs{width:100%;align-items:stretch;gap:10px}
-  .scr.d{width:auto;min-width:0;flex:1}
-  .scr.m{width:auto;min-width:0;flex:0 0 clamp(104px,34vw,150px)}
-  .float{width:100%;min-height:360px;overflow:hidden}
-  .float .ph{width:min(190px,48vw);min-height:280px}
-  .tile{width:clamp(54px,16vw,64px);height:clamp(54px,16vw,64px);font-size:.65rem}
-  section{padding:48px 0}
-}
-@media(max-width:520px){
-  .w{padding-left:16px;padding-right:16px}
-  section{padding:40px 0}
-  .hero{padding-top:34px;gap:15px}
-  .hero .lead{max-width:100%}
-  .hero .btn{width:100%;min-width:0;padding-left:14px;padding-right:14px}
-  .devs{gap:8px}
-  .scr{padding:8px}
-  .scr.m{flex-basis:108px}
-  .chk{gap:10px 18px}
-  .st{grid-template-columns:44px minmax(0,1fr);gap:8px 10px}
-  .ti{min-width:0}
-  #tools .ti{padding:14px 12px}
-  #tools .ti[aria-selected="true"]{padding:14px 12px}
-  #tools .ti .ic{width:42px;height:42px;flex:0 0 42px}
-  .card{padding:20px 18px}
-  .ins{grid-template-columns:1fr;gap:12px}
-  .ins .ic{width:54px;height:54px}
-  .float{min-height:330px}
-  .float .ph{width:164px;min-height:250px;padding:14px 10px}
-  .float .tile{width:56px;height:56px;font-size:.58rem}
-  .fg{gap:22px}
-  .pb{width:100%;padding:18px 14px}
-  .tw{margin-left:0;margin-right:0}
-  summary{padding:14px 16px}
-  details p{padding:0 16px 16px}
-}
-@media(max-width:360px){
-  .w{padding-left:12px;padding-right:12px}
-  .logo{font-size:1rem}
-  .top .nav-inner{gap:8px}
-  .top .ib{width:38px;height:38px}
-  .scr.m{flex-basis:96px}
-  .r{padding:5px 6px;font-size:.75rem}
-  .float .tile{width:50px;height:50px}
-}
-
-
-/* Alternate the two supplied PNG poses in a stepped stop-motion loop. */
-#how .fig .how-standing-frame{
-  animation: how-png-stopmotion 1.8s steps(1,end) infinite;
-}
+@media(max-width:820px){.how{grid-template-columns:minmax(0,1fr);gap:28px}.how .fig{width:100%;max-width:380px;margin:0 auto}.tool{grid-template-columns:minmax(0,1fr);gap:28px}.tool .ph{width:min(300px,100%);max-width:100%}.cards,.rv,.pl,.fg{grid-template-columns:minmax(0,1fr)}.cards{gap:18px}.pl{gap:18px}.card{width:100%;padding:22px}.ins{grid-template-columns:64px minmax(0,1fr);gap:16px}.st{grid-template-columns:54px minmax(0,1fr);gap:8px 12px}.devs{width:100%;align-items:stretch;gap:10px}.scr.d{width:auto;min-width:0;flex:1}.scr.m{width:auto;min-width:0;flex:0 0 clamp(104px,34vw,150px)}.float{width:100%;min-height:360px;overflow:hidden}.float .ph{width:min(190px,48vw);min-height:280px}.tile{width:clamp(54px,16vw,64px);height:clamp(54px,16vw,64px);font-size:.65rem}section{padding:48px 0}}
+@media(max-width:520px){.w{padding-left:16px;padding-right:16px}section{padding:40px 0}.hero{padding-top:34px;gap:15px}.hero .lead{max-width:100%}.hero .btn{width:100%;min-width:0;padding-left:14px;padding-right:14px}.devs{gap:8px}.scr{padding:8px}.scr.m{flex-basis:108px}.chk{gap:10px 18px}.st{grid-template-columns:44px minmax(0,1fr);gap:8px 10px}.ti{min-width:0}#tools .ti{padding:14px 12px}#tools .ti[aria-selected="true"]{padding:14px 12px}#tools .ti .ic{width:42px;height:42px;flex:0 0 42px}.card{padding:20px 18px}.ins{grid-template-columns:1fr;gap:12px}.ins .ic{width:54px;height:54px}.float{min-height:330px}.float .ph{width:164px;min-height:250px;padding:14px 10px}.float .tile{width:56px;height:56px;font-size:.58rem}.fg{gap:22px}.pb{width:100%;padding:18px 14px}.tw{margin-left:0;margin-right:0}summary{padding:14px 16px}details p{padding:0 16px 16px}}
+@media(max-width:360px){.w{padding-left:12px;padding-right:12px}.logo{font-size:1rem}.top .nav-inner{gap:8px}.top .ib{width:38px;height:38px}.scr.m{flex-basis:96px}.r{padding:5px 6px;font-size:.75rem}.float .tile{width:50px;height:50px}}
+#how .fig .how-standing-frame{animation:how-png-stopmotion 1.8s steps(1,end) infinite}
 #how .fig .how-standing-frame.frame-one{animation-delay:0s}
 #how .fig .how-standing-frame.frame-two{animation-delay:-.9s;opacity:0}
-@keyframes how-png-stopmotion{
-  0%,49.999%{opacity:1}
-  50%,100%{opacity:0}
-}
-@media(prefers-reduced-motion:reduce){
-  #how .fig .how-standing-frame{animation:none}
-  #how .fig .how-standing-frame.frame-one{opacity:1}
-  #how .fig .how-standing-frame.frame-two{opacity:0}
-}
-
-/* How section character placement — based only on the supplied reference */
-#how .fig{
-  position:relative;
-  width:100%;
-  max-width:620px;
-  aspect-ratio:10/9;
-  height:auto;
-  display:block;
-  padding:0;
-  border:0;
-  background:none;
-  background-image:none;
-  box-shadow:none;
-  overflow:visible;
-}
-#how .fig .how-standing{
-  position:absolute;
-  left:6%;
-  top:0;
-  height:100%;
-  width:auto;
-  max-width:none;
-  object-fit:contain;
-}
-#how .fig .how-pushup{
-  position:absolute;
-  left:36%;
-  bottom:10%;
-  width:62%;
-  height:auto;
-  max-width:none;
-  object-fit:contain;
-}
+@keyframes how-png-stopmotion{0%,49.999%{opacity:1}50%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#how .fig .how-standing-frame{animation:none}#how .fig .how-standing-frame.frame-one{opacity:1}#how .fig .how-standing-frame.frame-two{opacity:0}}
+/* How section character placement — retain both supplied assets and create visible separation. */
+#how .fig{position:relative;width:100%;max-width:620px;aspect-ratio:10/9;height:auto;display:block;padding:0;border:0;background:none;background-image:none;box-shadow:none;overflow:visible}
+#how .fig .how-standing{position:absolute;left:6%;top:0;height:100%;width:auto;max-width:none;object-fit:contain}
+#how .fig .how-pushup{position:absolute;left:44%;bottom:10%;width:56%;height:auto;max-width:none;object-fit:contain}
