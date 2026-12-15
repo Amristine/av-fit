@@ -120,7 +120,6 @@ export default function App() {
               <h1>Your training.<br />Your progress.<br /><em>One hub.</em></h1>
               <p className="lead">Build your workouts, track your lifts, manage your nutrition and see yourself getting stronger. Everything you need to transform your physique, in one place.</p>
               <a className="btn" href="#plans">Start training for free →</a>
-              <small>No credit card required · No download needed</small>
             </div>
             <div className="hero-devices" aria-label="AV FIT workout dashboard previews">
               <img className="hero-monitor" src="/images/Transparent%20Fitness%20Dashboard%20Cutout.png" alt="AV FIT workout dashboard displayed on a desktop monitor" />
