@@ -12,18 +12,7 @@ const Bar = ({ w }) => (
   <div className="bar"><i style={{ width: w }} /></div>
 );
 
-const TOOLS = [
-  { icon: Dumbbell, title: "Workout tracker", text: "Log every set, rep and weight in one tap, with a rest timer that keeps your music playing.",
-    screen: ["Incline bench press", [["Set 1", "70 × 10"], ["Set 2", "70 × 9"], ["Set 3", "72.5 × 8"], ["Rest", "1:58"]]] },
-  { icon: ClipboardList, title: "Programs & routines", text: "Follow a ready-made program or build your own. Your next workout is always ready.",
-    screen: ["Today: Upper A", [["Bench press", "4 sets"], ["Row", "3 sets"], ["Next: Lower A", "Tomorrow"]]] },
-  { icon: ChartNoAxesColumnIncreasing, title: "Progress", text: "Volume, consistency and personal bests, so you can see your training pay off.",
-    screen: ["This month", [["Workouts", "14"], ["Volume", "48,200 kg"]], "75%"] },
-  { icon: UserRound, title: "Body check-ins", text: "Weight, body fat, measurements and photos, with the trend on one chart.",
-    screen: ["Check-in", [["Weight", "78.4 kg"], ["Body fat", "15.2%"]], "58%"] },
-  { icon: Pill, title: "Supplements", text: "Tick off your daily stack and get a warning before anything runs out.",
-    screen: ["Daily stack", [["Creatine", "Taken"], ["Vitamin D", "Taken"], ["Protein", "6 days left"]]] },
-];
+
 
 const PLANS = [
   { id: "m", icon: "1", name: "Monthly", price: "TBA", sub: "Details coming soon", note: "Flexible" },
