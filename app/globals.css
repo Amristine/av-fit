@@ -159,3 +159,10 @@ button,a{overflow-wrap:anywhere}
 .hero .chk span{display:inline-flex;align-items:center;gap:9px}
 .hero .chk span::before{content:none}
 .hero .chk span svg{flex:none;color:var(--navy)}
+
+/* Slightly reduce typography throughout the How It Works section. */
+#how h2{font-size:clamp(1.55rem,3.6vw,2.35rem)}
+#how p{font-size:.92rem}
+#how .st .k{font-size:.66rem}
+#how .st h3{font-size:1rem}
+#how .st p{font-size:.88rem;line-height:1.45}
