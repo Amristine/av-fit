@@ -135,7 +135,7 @@ button,a{overflow-wrap:anywhere}
 .hero-devices{position:relative;width:100%;aspect-ratio:1/.6;margin-top:-8px;min-width:0}
 .hero-devices::after{content:"";position:absolute;left:8%;right:4%;bottom:-3%;height:9%;background:radial-gradient(ellipse at center,rgba(44,58,82,.22),transparent 70%);filter:blur(7px);z-index:0}
 .hero-devices img{position:absolute;height:auto;max-width:none;z-index:1;object-fit:contain}
-.hero-monitor{left:0;top:0;width:84%}
+.hero-monitor{left:0;top:4%;width:84%}
 .hero-phone{right:5%;bottom:2%;width:35%}
 .hero .chk{justify-content:center;margin:38px 0 0;padding:20px 0 26px;border-top:1px solid var(--line);gap:14px 34px}
 @media(max-width:860px){
