@@ -14,7 +14,7 @@ export async function POST() {
       Authorization: "Basic " + Buffer.from(`${keyId}:${keySecret}`).toString("base64"),
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ amount: PRICE_PAISE, currency: "INR", receipt: `avfit_${Date.now()}`, notes: { product: "AV FIT 60-Day Training Program" } }),
+    body: JSON.stringify({ amount: PRICE_PAISE, currency: "INR", receipt: `avfit_${Date.now()}`, notes: { product: "KAKUSEI 60 — 60-Day Training Program" } }),
     cache: "no-store",
   });
   const data = await response.json();
