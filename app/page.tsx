@@ -32,10 +32,10 @@ const PLANS = [
 ];
 
 const FAQS = [
-  ["What is AV FIT?", "Your space to plan training, log workouts and track progress from any device."],
-  ["Is it an app?", "AV FIT runs in your browser, so there is nothing to download. It works on phones and computers."],
-  ["How do I access it?", "Open AV FIT in your browser and use the available features."],
-  ["How much does the 60-day program cost?", "The current introductory checkout price is ₹1 for Indian customers. International PayPal checkout is currently set to US$0.01."],
+  ["Do I need any equipment?", "Very little. Most exercises use your body weight. A few use a pull-up bar, a backpack or water bottles for weight, and a sturdy chair."],
+  ["Is it suitable for beginners?", "Yes. The day-one trial places you at the right starting level, and the schedules are built to be simple to follow."],
+  ["Will I build muscle with this program?", "Yes. It covers every major muscle and teaches you how to add difficulty over time, which is what builds muscle."],
+  ["How do I access the program after purchase?", "After payment is confirmed, use the access button on the success page to download the program."],
   ["Is this a recurring subscription?", "No. KAKUSEI 60 is a one-time payment for the 60-day training program."],
 ];
 
@@ -129,7 +129,6 @@ export default function App() {
           </div>
           <div className="chk"><span><Dumbbell size={18} strokeWidth={2.2} aria-hidden="true" />No Gym Needed</span><span><Utensils size={18} strokeWidth={2.2} aria-hidden="true" />Training + Nutrition</span><span><Zap size={18} strokeWidth={2.2} aria-hidden="true" />Instant Access</span></div>
         </div>
-
         <section id="how">
           <div className="w how">
             <div className="fig">
@@ -141,7 +140,7 @@ export default function App() {
               <h2>How does it work?</h2>
               <p style={{ marginTop: 10, color: "var(--navy2)" }}>No gimmicks. No confusion. Just a clear system for building muscle.</p>
               <div className="st">
-                {[["01", "FIND YOUR RANK", "Take the Day One Ranking Trial and see exactly where you stand."],
+                { [["01", "FIND YOUR RANK", "Take the Day One Ranking Trial and see exactly where you stand."],
                   ["02", "CHOOSE YOUR PATH", "Pick the training schedule you’ll keep consistently — 3 days or 5 days."],
                   ["03", "FOLLOW YOUR PATH", "Open the workout and do what it says. Every exercise, set and rest time is already planned."],
                   ["04", "RISE", "Retest at the end of your 60 days and see how strong you’ve become."]].map(([n, t, p]) => (
@@ -151,7 +150,6 @@ export default function App() {
             </div>
           </div>
         </section>
-
         <section id="tools">
           <div className="w c">
             <h2>Every tool.<br />One mission.</h2>
@@ -169,11 +167,6 @@ export default function App() {
             <ToolScreen tool={TOOLS[tool]} />
           </div>
         </section>
-
-
-
-
-
         <section>
           <div className="w">
             <div className="card ins">
@@ -186,9 +179,7 @@ export default function App() {
             </div>
           </div>
         </section>
-
         <ProgramCheckout />
-
         <section id="faq">
           <div className="w">
             <h2 className="c">Frequently asked questions</h2>
@@ -196,7 +187,6 @@ export default function App() {
           </div>
         </section>
       </main>
-
       <footer>
         <div className="w">
           <div className="fg">
