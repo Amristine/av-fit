@@ -191,8 +191,8 @@ export default function App() {
         <div className="w">
           <div className="fg">
             <div><a className="logo" href="#top">AV FIT</a><p style={{ marginTop: 8, color: "var(--navy2)" }}>Train with purpose. Progress with confidence.</p></div>
-            <div><h4>EXPLORE</h4><a href="#">Programs</a><a href="#">Guides</a><a href="#">Exercise library</a></div>
-            <div><h4>TOOLS</h4><a href="#">Calorie &amp; macro</a><a href="#">Body fat</a><a href="#">BMI</a></div>
+            <div><h4>EXPLORE</h4><a href="#program">KAKUSEI 60</a><a href="#how">How it works</a><a href="#faq">FAQs</a></div>
+            <div><h4>LEGAL &amp; SUPPORT</h4><a href="/policies/terms-and-conditions">Terms &amp; Conditions</a><a href="/policies/refund-policy">Refund &amp; Cancellation</a><a href="/policies/privacy-policy">Privacy Policy</a><a href="/policies/delivery-policy">Delivery Policy</a><a href="/policies/contact-us">Contact Us</a></div>
           </div>
         </div>
       </footer>
