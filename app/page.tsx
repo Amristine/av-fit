@@ -36,7 +36,7 @@ const FAQS = [
   ["Is it an app?", "AV FIT runs in your browser, so there is nothing to download. It works on phones and computers."],
   ["How do I access it?", "Open AV FIT in your browser and use the available features."],
   ["How much does the 60-day program cost?", "The current introductory checkout price is ₹1 for Indian customers. International PayPal checkout is currently set to US$0.01."],
-  ["Is this a recurring subscription?", "No. The 60-day AV FIT training program is a one-time payment."],
+  ["Is this a recurring subscription?", "No. KAKUSEI 60 is a one-time payment for the 60-day training program."],
 ];
 
 const COMPARE = [
@@ -120,7 +120,7 @@ export default function App() {
               <span className="kick">Your fitness command center</span>
               <h1>Your training.<br />Your progress.<br /><em>One hub.</em></h1>
               <p className="lead">Build your workouts, track your lifts, manage your nutrition and see yourself getting stronger. Everything you need to transform your physique, in one place.</p>
-              <a className="btn" href="#program">Start the 60-day program →</a>
+              <a className="btn" href="#program">Start KAKUSEI 60 →</a>
             </div>
             <div className="hero-devices" aria-label="AV FIT workout dashboard previews">
               <img className="hero-monitor" src="/images/Transparent%20Fitness%20Dashboard%20Cutout.png" alt="AV FIT workout dashboard displayed on a desktop monitor" />
