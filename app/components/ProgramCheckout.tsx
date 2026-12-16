@@ -32,7 +32,7 @@ export default function ProgramCheckout() {
         try {
           const response = await fetch("/api/paypal/capture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ orderId: data.orderID }) });
           const result = await response.json();
-          setMessage(response.ok && result.verified ? "Payment verified. Thank you for purchasing AV FIT!" : (result.error || "PayPal payment verification failed."));
+          setMessage(response.ok && result.verified ? "Payment verified. Thank you for purchasing KAKUSEI 60!" : (result.error || "PayPal payment verification failed."));
         } catch { setMessage("PayPal payment could not be verified."); }
         finally { setBusy(false); }
       },
@@ -49,11 +49,11 @@ export default function ProgramCheckout() {
       if (!window.Razorpay) throw new Error("Razorpay checkout is still loading. Try again.");
       const checkout = new window.Razorpay({
         key: order.keyId, amount: order.amount, currency: order.currency, order_id: order.orderId,
-        name: "AV FIT", description: "60-Day Training Program",
+        name: "AV FIT", description: "KAKUSEI 60 — 60-Day Training Program",
         handler: async (result: Record<string, string>) => {
           const verify = await fetch("/api/razorpay/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(result) });
           const data = await verify.json();
-          setMessage(verify.ok && data.verified ? "Payment verified. Thank you for purchasing AV FIT!" : (data.error || "Payment verification failed."));
+          setMessage(verify.ok && data.verified ? "Payment verified. Thank you for purchasing KAKUSEI 60!" : (data.error || "Payment verification failed."));
         },
         modal: { ondismiss: () => setMessage("Checkout closed. No payment was confirmed.") },
         theme: { color: "#315fdb" },
@@ -69,9 +69,9 @@ export default function ProgramCheckout() {
       {paypalClientId && <Script src={`https://www.paypal.com/sdk/js?client-id=${paypalClientId}&currency=USD&intent=capture`} strategy="afterInteractive" onLoad={mountPayPal} />}
       <div className="w c">
         <span className="kick">60 days. One clear plan.</span>
-        <h2 style={{ marginTop: 8 }}>Start your AV FIT <em>training program.</em></h2>
+        <h2 style={{ marginTop: 8 }}>Start <em>KAKUSEI 60.</em></h2>
         <div className="card" style={{ maxWidth: 560, margin: "28px auto 0", textAlign: "left" }}>
-          <h3>60-Day AV FIT Training Program</h3>
+          <h3>KAKUSEI 60 — 60-Day Training Program</h3>
           <p>One-time payment. Get started with your 60-day training journey.</p>
           <div className="big">₹1</div>
           <button className="btn" type="button" disabled={busy} onClick={startRazorpay}>{busy ? "Please wait…" : "Pay ₹1 with Razorpay"}</button>
