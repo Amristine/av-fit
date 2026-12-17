@@ -104,10 +104,10 @@ export default function ProgramCheckout() {
           <p style={{ fontWeight: 800, marginTop: 8 }}>Choose your payment method</p>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
             <button type="button" className="payment-method payment-method-razorpay" aria-pressed={method === "razorpay"} onClick={() => { setMethod("razorpay"); setMessage(""); }}>
-              <span>Razorpay</span>
+              <img src="https://d6xcmfyh68wv8.cloudfront.net/newsroom-content/uploads/2021/02/white.png" alt="Razorpay" />
             </button>
             <button type="button" className="payment-method payment-method-paypal" aria-pressed={method === "paypal"} onClick={() => { setMethod("paypal"); setMessage(""); }}>
-              <span>PayPal</span>
+              <img src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg" alt="PayPal" />
             </button>
           </div>
           {method === "razorpay" && (
