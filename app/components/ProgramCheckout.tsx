@@ -103,8 +103,14 @@ export default function ProgramCheckout() {
           <div className="big">₹1</div>
           <p style={{ fontWeight: 800, marginTop: 8 }}>Choose your payment method</p>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-            <button type="button" className={`btn ${method === "razorpay" ? "" : "o"}`} aria-pressed={method === "razorpay"} onClick={() => { setMethod("razorpay"); setMessage(""); }} style={{ width: "100%", padding: "12px 8px", fontSize: ".78rem" }}>Razorpay</button>
-            <button type="button" className={`btn ${method === "paypal" ? "" : "o"}`} aria-pressed={method === "paypal"} onClick={() => { setMethod("paypal"); setMessage(""); }} style={{ width: "100%", padding: "12px 8px", fontSize: ".78rem" }}>PayPal</button>
+            <button type="button" className="payment-brand payment-razorpay" aria-pressed={method === "razorpay"} onClick={() => { setMethod("razorpay"); setMessage(""); }}>
+              <span className="payment-brand-icon razorpay-mark" aria-hidden="true">R</span>
+              <span>Razorpay</span>
+            </button>
+            <button type="button" className="payment-brand payment-paypal" aria-pressed={method === "paypal"} onClick={() => { setMethod("paypal"); setMessage(""); }}>
+              <span className="payment-brand-icon paypal-mark" aria-hidden="true">P</span>
+              <span>PayPal</span>
+            </button>
           </div>
           {method === "razorpay" && (
             <button className="btn" type="button" disabled={busy} onClick={startRazorpay} style={{ width: "100%", marginTop: 14 }}>
