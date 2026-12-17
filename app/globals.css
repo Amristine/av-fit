@@ -186,15 +186,3 @@ button,a{overflow-wrap:anywhere}
 .policy-footer p{margin-bottom:8px}
 .policy-footer a{color:var(--navy);font-weight:700}
 @media(max-width:520px){.policy-page{padding:24px 12px 48px}.policy-shell{padding:22px 18px;border-radius:18px;box-shadow:5px 5px 0 var(--ink)}.policy-back{margin-bottom:26px}}
-
-
-/* Brand-coloured payment method selectors */
-#program .payment-brand{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;padding:12px 10px;border:2px solid transparent;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.22);font:900 .82rem var(--f);letter-spacing:.045em;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,outline-color .15s ease}
-#program .payment-brand:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.2)}
-#program .payment-brand[aria-pressed="true"]{outline:3px solid var(--navy);outline-offset:3px;transform:translateY(-1px)}
-#program .payment-razorpay{background:#0b72e7;color:#fff}
-#program .payment-paypal{background:#ffc439;color:#003087}
-#program .payment-brand-icon{display:grid;place-items:center;width:27px;height:27px;flex:none;font-family:Arial,sans-serif;font-weight:900;font-style:italic;line-height:1}
-#program .razorpay-mark{border:2px solid rgba(255,255,255,.9);border-radius:8px;font-size:19px;color:#fff}
-#program .paypal-mark{font-size:27px;color:#003087;text-shadow:2px 1px 0 #009cde}
-@media(max-width:520px){#program .payment-brand{min-height:56px;font-size:.75rem;gap:7px}}
