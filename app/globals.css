@@ -190,9 +190,10 @@ button,a{overflow-wrap:anywhere}
 
 /* Payment method brand buttons */
 #program .payment-method{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:12px 10px;border:2px solid transparent;border-radius:999px;font:800 .82rem var(--f);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,outline-color .15s ease}
-#program .payment-method img{display:block;width:25px;height:25px;flex:none;object-fit:contain}
-#program .payment-method-razorpay{background:#0b72e7;color:#fff}
-#program .payment-method-paypal{background:#ffc439;color:#003087}
+#program .payment-method img{display:block;width:auto;height:30px;max-width:150px;flex:none;object-fit:contain}
+#program .payment-method-razorpay{background:#192839;color:#fff}
+#program .payment-method-paypal{background:#fff;color:#003087}
+#program .payment-method-paypal img{height:32px;max-width:140px}
 #program .payment-method[aria-pressed="true"]{outline:3px solid var(--navy);outline-offset:3px;transform:translateY(-1px)}
 #program .payment-method:hover{transform:translateY(-2px)}
 @media(max-width:520px){#program .payment-method{min-height:52px;font-size:.76rem;gap:7px}}
