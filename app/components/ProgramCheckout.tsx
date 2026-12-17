@@ -104,11 +104,11 @@ export default function ProgramCheckout() {
           <p style={{ fontWeight: 800, marginTop: 8 }}>Choose your payment method</p>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
             <button type="button" className="payment-method payment-method-razorpay" aria-pressed={method === "razorpay"} onClick={() => { setMethod("razorpay"); setMessage(""); }}>
-              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5h17l-8 22H4L8 5Z" fill="currentColor"/><path d="M13 5h6l-8 22H5l8-22Z" fill="#fff" opacity=".9"/></svg>
+              <img src="https://cdn.simpleicons.org/razorpay/ffffff" alt="" aria-hidden="true" />
               <span>Razorpay</span>
             </button>
             <button type="button" className="payment-method payment-method-paypal" aria-pressed={method === "paypal"} onClick={() => { setMethod("paypal"); setMessage(""); }}>
-              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 4h10c6 0 9 3 8 8-1 5-4 8-10 8h-4l-2 8H5l4-20c.2-2 0-4 1-4Z" fill="#009cde"/><path d="M8 8h10c5 0 8 3 7 8-1 4-4 7-9 7h-4l-1 5H5l3-20Z" fill="#003087"/></svg>
+              <img src="https://cdn.simpleicons.org/paypal/003087" alt="" aria-hidden="true" />
               <span>PayPal</span>
             </button>
           </div>
