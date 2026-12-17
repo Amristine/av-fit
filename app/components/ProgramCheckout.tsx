@@ -108,7 +108,7 @@ export default function ProgramCheckout() {
               <span>Razorpay</span>
             </button>
             <button type="button" className="payment-method payment-method-paypal" aria-pressed={method === "paypal"} onClick={() => { setMethod("paypal"); setMessage(""); }}>
-              <img src="https://cdn.simpleicons.org/paypal/ffffff" alt="" aria-hidden="true" />
+              <img src="https://cdn.simpleicons.org/paypal/003087" alt="" aria-hidden="true" />
               <span>PayPal</span>
             </button>
           </div>
