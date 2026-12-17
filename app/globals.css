@@ -186,17 +186,3 @@ button,a{overflow-wrap:anywhere}
 .policy-footer p{margin-bottom:8px}
 .policy-footer a{color:var(--navy);font-weight:700}
 @media(max-width:520px){.policy-page{padding:24px 12px 48px}.policy-shell{padding:22px 18px;border-radius:18px;box-shadow:5px 5px 0 var(--ink)}.policy-back{margin-bottom:26px}}
-
-
-/* KAKUSEI 60 checkout section intro */
-#program .program-intro{max-width:720px;margin:0 auto 30px;display:grid;justify-items:center}
-#program .program-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--navy2);font-size:.72rem;font-weight:900;letter-spacing:.16em}
-#program .program-eyebrow svg{color:var(--navy)}
-#program .program-intro h2{margin-top:18px;font-size:clamp(2.1rem,5vw,3.6rem);letter-spacing:-.045em;line-height:1}
-#program .program-intro h2 em{display:inline-block;color:var(--navy2);font-style:italic}
-#program .program-subtitle{max-width:48ch;margin-top:14px;color:var(--navy2);font-size:1.04rem;line-height:1.6}
-#program .program-highlights{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
-#program .program-highlights span{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--surface) 72%,transparent);color:var(--navy);font-size:.84rem;font-weight:700}
-#program .program-highlights svg{color:var(--navy2)}
-#program .program-scroll-cue{display:grid;place-items:center;width:30px;height:30px;margin-top:18px;border:1px solid var(--line);border-radius:50%;color:var(--navy2)}
-@media(max-width:520px){#program .program-intro{margin-bottom:24px}#program .program-intro h2{font-size:clamp(2rem,10vw,2.8rem)}#program .program-subtitle{font-size:.95rem}#program .program-highlights{gap:8px}#program .program-highlights span{font-size:.78rem;padding:8px 10px}}
