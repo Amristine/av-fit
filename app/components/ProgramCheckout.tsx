@@ -1,7 +1,6 @@
 "use client";
 
 import Script from "next/script";
-import { CalendarDays, Target, CreditCard, ArrowDown } from "lucide-react";
 import { useEffect, useState } from "react";
 
 declare global {
@@ -96,16 +95,8 @@ export default function ProgramCheckout() {
         />
       )}
       <div className="w c">
-        <div className="program-intro">
-          <span className="program-eyebrow"><CalendarDays size={15} strokeWidth={2.4} /> 60 DAYS. ONE CLEAR PLAN.</span>
-          <h2>Start <em>KAKUSEI 60.</em></h2>
-          <p className="program-subtitle">A focused 60-day training plan. One purchase, one clear path forward.</p>
-          <div className="program-highlights" aria-label="Program details">
-            <span><Target size={17} /> Structured training</span>
-            <span><CreditCard size={17} /> One-time payment</span>
-          </div>
-          <div className="program-scroll-cue" aria-hidden="true"><ArrowDown size={16} /></div>
-        </div>
+        <span className="kick">60 days. One clear plan.</span>
+        <h2 style={{ marginTop: 8 }}>Start <em>KAKUSEI 60.</em></h2>
         <div className="card" style={{ maxWidth: 560, margin: "28px auto 0", textAlign: "left" }}>
           <h3>KAKUSEI 60 — 60-Day Training Program</h3>
           <p>One-time payment. Get started with your 60-day training journey.</p>
