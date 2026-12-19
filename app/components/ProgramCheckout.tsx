@@ -98,7 +98,7 @@ export default function ProgramCheckout() {
         currency: order.currency,
         order_id: order.orderId,
         name: "Kakusei",
-        description: "KAKUSEI 60 — 60-Day Training Program",
+        description: "KAKUSEI — 60-Day Training Program",
         handler: async (result: Record<string, string>) => {
           try {
             const verify = await fetch("/api/razorpay/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(result) });
@@ -142,7 +142,7 @@ export default function ProgramCheckout() {
         <span className="kick">60 days. One clear plan.</span>
         <h2 style={{ marginTop: 8 }}>Start <em>KAKUSEI 60.</em></h2>
         <div className="card" style={{ maxWidth: 560, margin: "28px auto 0", textAlign: "left" }}>
-          <h3>KAKUSEI 60 — 60-Day Training Program</h3>
+          <h3>KAKUSEI — 60-Day Training Program</h3>
           <p>Instant Download. One-time payment. No recurring subscriptions.</p>
           {purchaseChecked && hasPurchased ? (
             <div style={{ marginTop: 18 }}>
