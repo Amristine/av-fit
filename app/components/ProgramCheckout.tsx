@@ -17,6 +17,7 @@ export default function ProgramCheckout() {
   const [busy, setBusy] = useState(false);
   const [method, setMethod] = useState<"razorpay" | "paypal" | null>(null);
   const [paypalReady, setPaypalReady] = useState(false);
+  const [paypalButtonsRendered, setPaypalButtonsRendered] = useState(false);
   const [purchaseChecked, setPurchaseChecked] = useState(false);
   const [hasPurchased, setHasPurchased] = useState(false);
   const paypalClientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
@@ -75,7 +76,9 @@ export default function ProgramCheckout() {
         setMessage("PayPal checkout could not be loaded. Check your PayPal Sandbox credentials and try again.");
         container.dataset.ready = "false";
       },
-    }).render("#paypal-button-container").catch(() => {
+    }).render("#paypal-button-container").then(() => {
+      setPaypalButtonsRendered(true);
+    }).catch(() => {
       setMessage("PayPal buttons could not be displayed. Check your PayPal Client ID and environment.");
       container.dataset.ready = "false";
     });
@@ -162,7 +165,7 @@ export default function ProgramCheckout() {
                 <button type="button" className="payment-method payment-method-razorpay" aria-pressed={method === "razorpay"} onClick={() => { setMethod("razorpay"); setMessage(""); }}>
                   <span>Razorpay</span>
                 </button>
-                <button type="button" className="payment-method payment-method-paypal" aria-pressed={method === "paypal"} onClick={() => { setMethod("paypal"); setMessage(""); }}>
+                <button type="button" className="payment-method payment-method-paypal" aria-pressed={method === "paypal"} onClick={() => { setPaypalButtonsRendered(false); setMethod("paypal"); setMessage(""); }}>
                   <span>PayPal</span>
                 </button>
               </div>
@@ -178,7 +181,7 @@ export default function ProgramCheckout() {
                   ) : !paypalReady ? (
                     <p>Loading PayPal…</p>
                   ) : (
-                    <div id="paypal-button-container" />
+                    <div id="paypal-button-container" style={{ visibility: paypalButtonsRendered ? "visible" : "hidden" }} />
                   )}
                 </div>
               )}
