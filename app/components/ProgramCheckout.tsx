@@ -10,15 +10,40 @@ declare global {
   }
 }
 
+const PURCHASE_KEY = "kakusei60_purchase_verified";
+
 export default function ProgramCheckout() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [method, setMethod] = useState<"razorpay" | "paypal" | null>(null);
   const [paypalReady, setPaypalReady] = useState(false);
+  const [purchaseChecked, setPurchaseChecked] = useState(false);
+  const [hasPurchased, setHasPurchased] = useState(false);
   const paypalClientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
 
   useEffect(() => {
-    if (method !== "paypal" || !paypalReady || !window.paypal) return;
+    try {
+      setHasPurchased(window.localStorage.getItem(PURCHASE_KEY) === "true");
+    } catch {
+      // If browser storage is unavailable, keep the normal checkout visible.
+    } finally {
+      setPurchaseChecked(true);
+    }
+  }, []);
+
+  function markPurchased() {
+    try {
+      window.localStorage.setItem(PURCHASE_KEY, "true");
+    } catch {
+      // The verified payment still succeeds; persistence may be unavailable.
+    }
+    setHasPurchased(true);
+    setMethod(null);
+    setMessage("Payment verified. Your KAKUSEI 60 PDF is ready to download.");
+  }
+
+  useEffect(() => {
+    if (hasPurchased || method !== "paypal" || !paypalReady || !window.paypal) return;
     const container = document.getElementById("paypal-button-container");
     if (!container || container.dataset.ready === "true") return;
     container.dataset.ready = "true";
@@ -35,7 +60,11 @@ export default function ProgramCheckout() {
         try {
           const response = await fetch("/api/paypal/capture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ orderId: data.orderID }) });
           const result = await response.json();
-          setMessage(response.ok && result.verified ? "Payment verified. Thank you for purchasing KAKUSEI 60!" : (result.error || "PayPal payment verification failed."));
+          if (response.ok && result.verified) {
+            markPurchased();
+          } else {
+            setMessage(result.error || "PayPal payment verification failed.");
+          }
         } catch {
           setMessage("PayPal payment could not be verified. Please contact support before trying again.");
         } finally {
@@ -50,7 +79,7 @@ export default function ProgramCheckout() {
       setMessage("PayPal buttons could not be displayed. Check your PayPal Client ID and environment.");
       container.dataset.ready = "false";
     });
-  }, [method, paypalReady]);
+  }, [method, paypalReady, hasPurchased]);
 
   async function startRazorpay() {
     setBusy(true);
@@ -68,9 +97,17 @@ export default function ProgramCheckout() {
         name: "AV FIT",
         description: "KAKUSEI 60 — 60-Day Training Program",
         handler: async (result: Record<string, string>) => {
-          const verify = await fetch("/api/razorpay/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(result) });
-          const data = await verify.json();
-          setMessage(verify.ok && data.verified ? "Payment verified. Thank you for purchasing KAKUSEI 60!" : (data.error || "Payment verification failed."));
+          try {
+            const verify = await fetch("/api/razorpay/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(result) });
+            const data = await verify.json();
+            if (verify.ok && data.verified) {
+              markPurchased();
+            } else {
+              setMessage(data.error || "Payment verification failed.");
+            }
+          } catch {
+            setMessage("Payment could not be verified. Please contact support before trying again.");
+          }
         },
         modal: { ondismiss: () => setMessage("Checkout closed. No payment was confirmed.") },
         theme: { color: "#315fdb" },
@@ -85,14 +122,18 @@ export default function ProgramCheckout() {
 
   return (
     <section id="program">
-      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
-      {paypalClientId && (
-        <Script
-          src={`https://www.paypal.com/sdk/js?client-id=${paypalClientId}&currency=USD&intent=capture`}
-          strategy="afterInteractive"
-          onLoad={() => setPaypalReady(true)}
-          onError={() => setMessage("PayPal SDK failed to load. Check that NEXT_PUBLIC_PAYPAL_CLIENT_ID is your Sandbox Client ID.")}
-        />
+      {!hasPurchased && (
+        <>
+          <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
+          {paypalClientId && (
+            <Script
+              src={`https://www.paypal.com/sdk/js?client-id=${paypalClientId}&currency=USD&intent=capture`}
+              strategy="afterInteractive"
+              onLoad={() => setPaypalReady(true)}
+              onError={() => setMessage("PayPal SDK failed to load. Check that NEXT_PUBLIC_PAYPAL_CLIENT_ID is your Sandbox Client ID.")}
+            />
+          )}
+        </>
       )}
       <div className="w c">
         <span className="kick">60 days. One clear plan.</span>
@@ -100,31 +141,49 @@ export default function ProgramCheckout() {
         <div className="card" style={{ maxWidth: 560, margin: "28px auto 0", textAlign: "left" }}>
           <h3>KAKUSEI 60 — 60-Day Training Program</h3>
           <p>One-time payment. Get started with your 60-day training journey.</p>
-          <div className="big">₹1</div>
-          <p style={{ fontWeight: 800, marginTop: 8 }}>Choose your payment method</p>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-            <button type="button" className="payment-method payment-method-razorpay" aria-pressed={method === "razorpay"} onClick={() => { setMethod("razorpay"); setMessage(""); }}>
-              <span>Razorpay</span>
-            </button>
-            <button type="button" className="payment-method payment-method-paypal" aria-pressed={method === "paypal"} onClick={() => { setMethod("paypal"); setMessage(""); }}>
-              <span>PayPal</span>
-            </button>
-          </div>
-          {method === "razorpay" && (
-            <button className="btn" type="button" disabled={busy} onClick={startRazorpay} style={{ width: "100%", marginTop: 14 }}>
-              {busy ? "Please wait…" : "Continue with Razorpay"}
-            </button>
-          )}
-          {method === "paypal" && (
-            <div style={{ marginTop: 14 }}>
-              {!paypalClientId ? (
-                <p role="alert">PayPal is unavailable: NEXT_PUBLIC_PAYPAL_CLIENT_ID is not configured in Vercel.</p>
-              ) : !paypalReady ? (
-                <p>Loading PayPal…</p>
-              ) : (
-                <div id="paypal-button-container" />
-              )}
+          {purchaseChecked && hasPurchased ? (
+            <div style={{ marginTop: 18 }}>
+              <p role="status" aria-live="polite">Your payment is verified. Your program PDF is ready.</p>
+              <a
+                href="/images/OKIRO-60.pdf"
+                download="OKIRO-60.pdf"
+                className="btn"
+                style={{ display: "block", width: "100%", marginTop: 14, textAlign: "center", textDecoration: "none" }}
+              >
+                Download KAKUSEI 60 PDF
+              </a>
             </div>
+          ) : !purchaseChecked ? (
+            <p>Checking purchase status…</p>
+          ) : (
+            <>
+              <div className="big">₹1</div>
+              <p style={{ fontWeight: 800, marginTop: 8 }}>Choose your payment method</p>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                <button type="button" className="payment-method payment-method-razorpay" aria-pressed={method === "razorpay"} onClick={() => { setMethod("razorpay"); setMessage(""); }}>
+                  <span>Razorpay</span>
+                </button>
+                <button type="button" className="payment-method payment-method-paypal" aria-pressed={method === "paypal"} onClick={() => { setMethod("paypal"); setMessage(""); }}>
+                  <span>PayPal</span>
+                </button>
+              </div>
+              {method === "razorpay" && (
+                <button className="btn" type="button" disabled={busy} onClick={startRazorpay} style={{ width: "100%", marginTop: 14 }}>
+                  {busy ? "Please wait…" : "Continue with Razorpay"}
+                </button>
+              )}
+              {method === "paypal" && (
+                <div style={{ marginTop: 14 }}>
+                  {!paypalClientId ? (
+                    <p role="alert">PayPal is unavailable: NEXT_PUBLIC_PAYPAL_CLIENT_ID is not configured in Vercel.</p>
+                  ) : !paypalReady ? (
+                    <p>Loading PayPal…</p>
+                  ) : (
+                    <div id="paypal-button-container" />
+                  )}
+                </div>
+              )}
+            </>
           )}
           {message && <p role="status" aria-live="polite" style={{ marginTop: 12 }}>{message}</p>}
         </div>
