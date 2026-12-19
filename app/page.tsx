@@ -96,7 +96,7 @@ export default function App() {
             ))}
           </nav>
           <div className="nav-actions">
-            <a className="nav-cta" href="#program">Get started <span aria-hidden="true">↗</span></a>
+            <a className="nav-cta" href="#program">Get started</a>
             <button className="ib theme-toggle" aria-label="Toggle theme" onClick={toggleTheme}>
               {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
             </button>
