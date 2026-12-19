@@ -143,7 +143,6 @@ export default function ProgramCheckout() {
           <p>One-time payment. Get started with your 60-day training journey.</p>
           {purchaseChecked && hasPurchased ? (
             <div style={{ marginTop: 18 }}>
-              <p role="status" aria-live="polite">Your payment is verified. Your program PDF is ready.</p>
               <a
                 href="/images/OKIRO-60.pdf"
                 download="OKIRO-60.pdf"
