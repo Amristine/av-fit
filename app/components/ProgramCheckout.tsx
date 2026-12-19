@@ -143,7 +143,7 @@ export default function ProgramCheckout() {
         <h2 style={{ marginTop: 8 }}>Start <em>KAKUSEI 60.</em></h2>
         <div className="card" style={{ maxWidth: 560, margin: "28px auto 0", textAlign: "left" }}>
           <h3>KAKUSEI 60 — 60-Day Training Program</h3>
-          <p>One-time payment. Get started with your 60-day training journey.</p>
+          <p>Instant Download. One-time payment. No recurring subscriptions.</p>
           {purchaseChecked && hasPurchased ? (
             <div style={{ marginTop: 18 }}>
               <a
