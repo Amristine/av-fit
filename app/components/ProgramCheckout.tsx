@@ -127,7 +127,7 @@ export default function ProgramCheckout() {
           <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
           {paypalClientId && (
             <Script
-              src={`https://www.paypal.com/sdk/js?client-id=${paypalClientId}&currency=USD&intent=capture`}
+              src={`https://www.paypal.com/sdk/js?client-id=${paypalClientId}&currency=USD&intent=capture&disable-funding=card`}
               strategy="afterInteractive"
               onLoad={() => setPaypalReady(true)}
               onError={() => setMessage("PayPal SDK failed to load. Check that NEXT_PUBLIC_PAYPAL_CLIENT_ID is your Sandbox Client ID.")}
