@@ -89,7 +89,7 @@ export default function App() {
     <>
       <header className="top">
         <div className="w nav-inner">
-          <a className="logo" href="#top" onClick={() => setMenu(false)}>AV FIT<span className="logo-dot">.</span></a>
+          <a className="logo" href="#top" onClick={() => setMenu(false)}>Kakusei<span className="logo-dot">.</span></a>
           <nav className="desktop-nav" aria-label="Main navigation">
             { [["#how", "How it works"], ["#tools", "Tools"], ["#program", "Pricing"], ["#faq", "FAQ"]].map(([h, l]) => (
               <a key={h} href={h}>{l}</a>
@@ -122,9 +122,9 @@ export default function App() {
               <p className="lead">Build your workouts, track your lifts, manage your nutrition and see yourself getting stronger. Everything you need to transform your physique, in one place.</p>
               <a className="btn" href="#program">Start KAKUSEI 60 →</a>
             </div>
-            <div className="hero-devices" aria-label="AV FIT workout dashboard previews">
-              <img className="hero-monitor" src="/images/Transparent%20Fitness%20Dashboard%20Cutout.png" alt="AV FIT workout dashboard displayed on a desktop monitor" />
-              <img className="hero-phone" src="/images/Anime%20Fitness%20Dashboard%20Phone%20Mockup.png" alt="AV FIT workout dashboard on a phone" />
+            <div className="hero-devices" aria-label="Kakusei workout dashboard previews">
+              <img className="hero-monitor" src="/images/Transparent%20Fitness%20Dashboard%20Cutout.png" alt="Kakusei workout dashboard displayed on a desktop monitor" />
+              <img className="hero-phone" src="/images/Anime%20Fitness%20Dashboard%20Phone%20Mockup.png" alt="Kakusei workout dashboard on a phone" />
             </div>
           </div>
           <div className="chk"><span><Dumbbell size={18} strokeWidth={2.2} aria-hidden="true" />No Gym Needed</span><span><Utensils size={18} strokeWidth={2.2} aria-hidden="true" />Training + Nutrition</span><span><Zap size={18} strokeWidth={2.2} aria-hidden="true" />Instant Access</span></div>
@@ -174,7 +174,7 @@ export default function App() {
               <div>
                 <span className="kick">Always with you</span>
                 <h2 style={{ margin: "6px 0 8px", fontSize: "1.8rem" }}>Your gym. In your pocket.</h2>
-                <p style={{ color: "var(--navy2)" }}>Open AV FIT in your browser on your phone or computer and pick up where you left off.</p>
+                <p style={{ color: "var(--navy2)" }}>Open Kakusei in your browser on your phone or computer and pick up where you left off.</p>
               </div>
             </div>
           </div>
@@ -190,7 +190,7 @@ export default function App() {
       <footer>
         <div className="w">
           <div className="fg">
-            <div><a className="logo" href="#top">AV FIT</a><p style={{ marginTop: 8, color: "var(--navy2)" }}>Train with purpose. Progress with confidence.</p></div>
+            <div><a className="logo" href="#top">Kakusei</a><p style={{ marginTop: 8, color: "var(--navy2)" }}>Train with purpose. Progress with confidence.</p></div>
             <div><h4>EXPLORE</h4><a href="#program">KAKUSEI 60</a><a href="#how">How it works</a><a href="#faq">FAQs</a></div>
             <div><h4>LEGAL &amp; SUPPORT</h4><a href="/policies/terms-and-conditions">Terms &amp; Conditions</a><a href="/policies/refund-policy">Refund &amp; Cancellation</a><a href="/policies/privacy-policy">Privacy Policy</a><a href="/policies/delivery-policy">Delivery Policy</a><a href="/policies/contact-us">Contact Us</a></div>
           </div>
