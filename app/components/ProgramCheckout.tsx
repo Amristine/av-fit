@@ -97,7 +97,7 @@ export default function ProgramCheckout() {
         amount: order.amount,
         currency: order.currency,
         order_id: order.orderId,
-        name: "AV FIT",
+        name: "Kakusei",
         description: "KAKUSEI 60 — 60-Day Training Program",
         handler: async (result: Record<string, string>) => {
           try {
@@ -159,7 +159,7 @@ export default function ProgramCheckout() {
             <p>Checking purchase status…</p>
           ) : (
             <>
-              <div className="big">₹1</div>
+              <div className="big">₹831 <span style={{ fontSize: 14, fontWeight: 600 }}> / $9 USD</span></div>
               <p style={{ fontWeight: 800, marginTop: 8 }}>Choose your payment method</p>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                 <button type="button" className="payment-method payment-method-razorpay" aria-pressed={method === "razorpay"} onClick={() => { setMethod("razorpay"); setMessage(""); }}>
