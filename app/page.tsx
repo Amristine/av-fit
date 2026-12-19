@@ -107,9 +107,9 @@ export default function App() {
         </div>
         <nav className={"menu" + (menu ? " on" : "")} aria-label="Mobile navigation">
           { [["#how", "How it works"], ["#tools", "Tools"], ["#program", "Pricing"], ["#faq", "FAQ"]].map(([h, l]) => (
-            <a key={h} href={h} onClick={() => setMenu(false)}>{l}<span aria-hidden="true">↗</span></a>
+            <a key={h} href={h} onClick={() => setMenu(false)}>{l}</a>
           ))}
-          <a className="mobile-cta" href="#program" onClick={() => setMenu(false)}>Get started <span aria-hidden="true">→</span></a>
+          <a className="mobile-cta" href="#program" onClick={() => setMenu(false)}>Get started</a>
         </nav>
       </header>
 
@@ -120,7 +120,7 @@ export default function App() {
               <span className="kick">Your fitness command center</span>
               <h1>Your training.<br />Your progress.<br /><em>One hub.</em></h1>
               <p className="lead">Build your workouts, track your lifts, manage your nutrition and see yourself getting stronger. Everything you need to transform your physique, in one place.</p>
-              <a className="btn" href="#program">Start KAKUSEI 60 →</a>
+              <a className="btn" href="#program">Start KAKUSEI 60</a>
             </div>
             <div className="hero-devices" aria-label="Kakusei workout dashboard previews">
               <img className="hero-monitor" src="/images/Transparent%20Fitness%20Dashboard%20Cutout.png" alt="Kakusei workout dashboard displayed on a desktop monitor" />
