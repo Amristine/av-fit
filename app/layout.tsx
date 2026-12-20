@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Kakusei — Your training. Your progress. One hub.",
+  title: "Okiro — Your training. Your progress. One hub.",
   description: "A smarter place to plan workouts, track progress and build a stronger you.",
-  applicationName: "Kakusei",
-  appleWebApp: { capable: true, statusBarStyle: "default", title: "Kakusei" },
+  applicationName: "Okiro",
+  appleWebApp: { capable: true, statusBarStyle: "default", title: "Okiro" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
