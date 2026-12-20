@@ -26,7 +26,7 @@ export async function POST() {
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         intent: "CAPTURE",
-        purchase_units: [{ description: "KAKUSEI 60 — 60-Day Training Program", amount: { currency_code: "USD", value: PRICE_USD } }],
+        purchase_units: [{ description: "OKIRO 60 — 60-Day Training Program", amount: { currency_code: "USD", value: PRICE_USD } }],
       }),
       cache: "no-store",
     });
