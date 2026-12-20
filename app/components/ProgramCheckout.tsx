@@ -40,7 +40,7 @@ export default function ProgramCheckout() {
     }
     setHasPurchased(true);
     setMethod(null);
-    setMessage("Payment verified. Your KAKUSEI 60 PDF is ready to download.");
+    setMessage("Payment verified. Your OKIRO 60 PDF is ready to download.");
   }
 
   useEffect(() => {
@@ -97,8 +97,8 @@ export default function ProgramCheckout() {
         amount: order.amount,
         currency: order.currency,
         order_id: order.orderId,
-        name: "Kakusei",
-        description: "KAKUSEI — 60-Day Training Program",
+        name: "OKIRO",
+        description: "OKIRO — 60-Day Training Program",
         handler: async (result: Record<string, string>) => {
           try {
             const verify = await fetch("/api/razorpay/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(result) });
@@ -140,9 +140,9 @@ export default function ProgramCheckout() {
       )}
       <div className="w c">
         <span className="kick">60 days. One clear plan.</span>
-        <h2 style={{ marginTop: 8 }}>Start <em>KAKUSEI 60.</em></h2>
+        <h2 style={{ marginTop: 8 }}>Start <em>OKIRO 60.</em></h2>
         <div className="card" style={{ maxWidth: 560, margin: "28px auto 0", textAlign: "left" }}>
-          <h3>KAKUSEI — 60-Day Training Program</h3>
+          <h3>OKIRO — 60-Day Training Program</h3>
           <p>Instant Download. One-time payment. No recurring subscriptions.</p>
           {purchaseChecked && hasPurchased ? (
             <div style={{ marginTop: 18 }}>
@@ -152,7 +152,7 @@ export default function ProgramCheckout() {
                 className="btn"
                 style={{ display: "block", width: "100%", marginTop: 14, textAlign: "center", textDecoration: "none" }}
               >
-                Download KAKUSEI 60 PDF
+                Download OKIRO 60 PDF
               </a>
             </div>
           ) : !purchaseChecked ? (
