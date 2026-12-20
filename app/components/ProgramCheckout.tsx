@@ -159,7 +159,7 @@ export default function ProgramCheckout() {
             <p>Checking purchase status…</p>
           ) : (
             <>
-              <div className="big">₹831 <span style={{ fontSize: 14, fontWeight: 600 }}> / $9 USD</span></div>
+              <div className="big">{method === "razorpay" ? "₹831" : "$9"} <span style={{ fontSize: 14, fontWeight: 600 }}>{method === "razorpay" ? "INR" : "USD"}</span></div>
               <p style={{ fontWeight: 800, marginTop: 8 }}>Choose your payment method</p>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                 <button type="button" className="payment-method payment-method-razorpay" aria-pressed={method === "razorpay"} onClick={() => { setMethod("razorpay"); setMessage(""); }}>
