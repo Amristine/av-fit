@@ -35,7 +35,6 @@ export default function ProgramCheckout() {
       // The verified payment still succeeds; persistence may be unavailable.
     }
     setHasPurchased(true);
-    setMethod(null);
     setMessage("Payment verified. Your OKIRO 60 PDF is ready to download.");
   }
 
