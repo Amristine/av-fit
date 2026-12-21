@@ -160,7 +160,7 @@ export default function ProgramCheckout() {
             <p>Checking purchase status…</p>
           ) : (
             <>
-              <div className="big">{method === "razorpay" ? (razorpayCurrency === "INR" ? "₹1" : "$0.01") : "$0.01"} <span style={{ fontSize: 14, fontWeight: 600 }}>{method === "razorpay" ? razorpayCurrency : "USD"}</span></div>
+              <div className="big">{method === "razorpay" ? (razorpayCurrency === "INR" ? "₹1" : "$1.00") : "$0.01"} <span style={{ fontSize: 14, fontWeight: 600 }}>{method === "razorpay" ? razorpayCurrency : "USD"}</span></div>
               <p style={{ fontWeight: 800, marginTop: 8 }}>Choose your payment method</p>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                 <button type="button" className="payment-method payment-method-razorpay" aria-pressed={method === "razorpay"} onClick={() => { setMethod("razorpay"); setMessage(""); }}>
@@ -188,11 +188,11 @@ export default function ProgramCheckout() {
                       aria-pressed={razorpayCurrency === "USD"}
                       onClick={() => { setRazorpayCurrency("USD"); setMessage(""); }}
                     >
-                      <span>International · $0.01 USD</span>
+                      <span>International · $1.00 USD</span>
                     </button>
                   </div>
                   <p style={{ fontSize: 13, marginTop: 8, opacity: 0.8 }}>
-                    International test checkout uses $0.01 USD. Eligible methods depend on your Razorpay account.
+                    International test checkout uses $1.00 USD. Eligible methods depend on your Razorpay account.
                   </p>
                   <button className="btn" type="button" disabled={busy} onClick={() => startRazorpay(razorpayCurrency)} style={{ width: "100%", marginTop: 14 }}>
                     {busy ? "Please wait…" : "Continue with Razorpay"}
