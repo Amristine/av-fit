@@ -25,7 +25,10 @@ export async function POST(request: Request) {
     cache: "no-store",
   });
   const payment = await paymentResponse.json();
-  if (!paymentResponse.ok || payment.order_id !== razorpay_order_id || payment.status !== "captured" || payment.amount !== EXPECTED_AMOUNTS[payment.currency as keyof typeof EXPECTED_AMOUNTS] || !(payment.currency in EXPECTED_AMOUNTS)) {
+  const expectedAmount = typeof payment.currency === "string"
+    ? EXPECTED_AMOUNTS[payment.currency as keyof typeof EXPECTED_AMOUNTS]
+    : undefined;
+  if (!paymentResponse.ok || payment.order_id !== razorpay_order_id || payment.status !== "captured" || expectedAmount === undefined || payment.amount !== expectedAmount) {
     return NextResponse.json({ error: "Payment is not captured or does not match the program price." }, { status: 400 });
   }
 
