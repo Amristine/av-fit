@@ -180,7 +180,7 @@ export default function ProgramCheckout() {
                       aria-pressed={razorpayCurrency === "INR"}
                       onClick={() => { setRazorpayCurrency("INR"); setMessage(""); }}
                     >
-                      <span>India · ₹1 INR</span>
+                      <span>UPI · ₹1 INR</span>
                     </button>
                     <button
                       type="button"
@@ -188,7 +188,7 @@ export default function ProgramCheckout() {
                       aria-pressed={razorpayCurrency === "USD"}
                       onClick={() => { setRazorpayCurrency("USD"); setMessage(""); }}
                     >
-                      <span>International · $0.01 USD</span>
+                      <span>Global · $0.01 USD</span>
                     </button>
                   </div>
                   <p style={{ fontSize: 13, marginTop: 8, opacity: 0.8 }}>
