@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
-const EXPECTED_AMOUNT_PAISE = 83100;
+const EXPECTED_AMOUNTS = { INR: 83100, USD: 900 } as const;
 
 export async function POST(request: Request) {
   const keyId = process.env.RAZORPAY_KEY_ID;
@@ -25,7 +25,7 @@ export async function POST(request: Request) {
     cache: "no-store",
   });
   const payment = await paymentResponse.json();
-  if (!paymentResponse.ok || payment.order_id !== razorpay_order_id || payment.status !== "captured" || payment.amount !== EXPECTED_AMOUNT_PAISE || payment.currency !== "INR") {
+  if (!paymentResponse.ok || payment.order_id !== razorpay_order_id || payment.status !== "captured" || payment.amount !== EXPECTED_AMOUNTS[payment.currency as keyof typeof EXPECTED_AMOUNTS] || !(payment.currency in EXPECTED_AMOUNTS)) {
     return NextResponse.json({ error: "Payment is not captured or does not match the program price." }, { status: 400 });
   }
 
