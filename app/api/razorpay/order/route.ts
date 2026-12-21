@@ -3,8 +3,8 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 const PRICES = {
-  INR: 83100,
-  USD: 900,
+  INR: 100,
+  USD: 1,
 } as const;
 
 type Currency = keyof typeof PRICES;
