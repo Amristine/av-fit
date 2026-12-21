@@ -16,6 +16,7 @@ export default function ProgramCheckout() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [method, setMethod] = useState<"razorpay" | "paypal" | null>(null);
+  const [razorpayCurrency, setRazorpayCurrency] = useState<"INR" | "USD">("INR");
   const [paypalReady, setPaypalReady] = useState(false);
   const [paypalButtonsRendered, setPaypalButtonsRendered] = useState(false);
   const [purchaseChecked, setPurchaseChecked] = useState(false);
@@ -84,11 +85,11 @@ export default function ProgramCheckout() {
     });
   }, [method, paypalReady, hasPurchased]);
 
-  async function startRazorpay() {
+  async function startRazorpay(currency: "INR" | "USD") {
     setBusy(true);
     setMessage("");
     try {
-      const orderResponse = await fetch("/api/razorpay/order", { method: "POST" });
+      const orderResponse = await fetch("/api/razorpay/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ currency }) });
       const order = await orderResponse.json();
       if (!orderResponse.ok) throw new Error(order.error || "Unable to start Razorpay checkout.");
       if (!window.Razorpay) throw new Error("Razorpay checkout is still loading. Try again.");
@@ -159,7 +160,7 @@ export default function ProgramCheckout() {
             <p>Checking purchase status…</p>
           ) : (
             <>
-              <div className="big">{method === "razorpay" ? "₹831" : "$9"} <span style={{ fontSize: 14, fontWeight: 600 }}>{method === "razorpay" ? "INR" : "USD"}</span></div>
+              <div className="big">{method === "razorpay" ? (razorpayCurrency === "INR" ? "₹831" : "$9") : "$9"} <span style={{ fontSize: 14, fontWeight: 600 }}>{method === "razorpay" ? razorpayCurrency : "USD"}</span></div>
               <p style={{ fontWeight: 800, marginTop: 8 }}>Choose your payment method</p>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                 <button type="button" className="payment-method payment-method-razorpay" aria-pressed={method === "razorpay"} onClick={() => { setMethod("razorpay"); setMessage(""); }}>
@@ -170,9 +171,33 @@ export default function ProgramCheckout() {
                 </button>
               </div>
               {method === "razorpay" && (
-                <button className="btn" type="button" disabled={busy} onClick={startRazorpay} style={{ width: "100%", marginTop: 14 }}>
-                  {busy ? "Please wait…" : "Continue with Razorpay"}
-                </button>
+                <div style={{ marginTop: 14 }}>
+                  <p style={{ fontWeight: 700, marginBottom: 8 }}>Choose your region</p>
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                    <button
+                      type="button"
+                      className="payment-method"
+                      aria-pressed={razorpayCurrency === "INR"}
+                      onClick={() => { setRazorpayCurrency("INR"); setMessage(""); }}
+                    >
+                      <span>India · ₹831 INR</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="payment-method"
+                      aria-pressed={razorpayCurrency === "USD"}
+                      onClick={() => { setRazorpayCurrency("USD"); setMessage(""); }}
+                    >
+                      <span>International · $9 USD</span>
+                    </button>
+                  </div>
+                  <p style={{ fontSize: 13, marginTop: 8, opacity: 0.8 }}>
+                    International checkout supports eligible methods such as PayPal and international cards.
+                  </p>
+                  <button className="btn" type="button" disabled={busy} onClick={() => startRazorpay(razorpayCurrency)} style={{ width: "100%", marginTop: 14 }}>
+                    {busy ? "Please wait…" : "Continue with Razorpay"}
+                  </button>
+                </div>
               )}
               {method === "paypal" && (
                 <div style={{ marginTop: 14 }}>
