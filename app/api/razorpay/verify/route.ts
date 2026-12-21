@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
-const EXPECTED_AMOUNT_PAISE = 100;
+const EXPECTED_AMOUNT_PAISE = 83100;
 
 export async function POST(request: Request) {
   const keyId = process.env.RAZORPAY_KEY_ID;
