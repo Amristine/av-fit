@@ -90,9 +90,9 @@ export default function ProgramCheckout() {
       <div className="w c">
         <span className="kick">60 days. One clear plan.</span>
         <h2 style={{ marginTop: 8 }}>Start <em>OKIRO 60.</em></h2>
-        <div className="card" style={{ maxWidth: 560, margin: "28px auto 0", textAlign: "left" }}>
-          <h3>OKIRO — 60-Day Training Program</h3>
-          <p>Instant Download. One-time payment. No recurring subscriptions.</p>
+        <div className="card checkout-card" style={{ maxWidth: 620, margin: "28px auto 0", textAlign: "left" }}>
+          <div className="checkout-heading"><span className="checkout-mark">O</span><div><span className="checkout-eyebrow">YOUR NEXT 60 DAYS START HERE</span><h3>OKIRO — 60-Day Training Program</h3></div></div>
+          <p className="checkout-description">A clear 60-day plan, ready to download. One-time payment. No subscription.</p>
           {purchaseChecked && hasPurchased ? (
             <div style={{ marginTop: 18 }}>
               <a
@@ -108,17 +108,17 @@ export default function ProgramCheckout() {
             <p>Checking purchase status…</p>
           ) : (
             <>
-              <div className="big">{method === "razorpay" ? (razorpayCurrency === "INR" ? "₹831" : "$1.00")  : "$1.00"} <span style={{ fontSize: 14, fontWeight: 600 }}>{method === "razorpay" ? razorpayCurrency : "USD"}</span></div>
-              <p style={{ fontWeight: 800, marginTop: 8 }}>Choose your payment method</p>
+              <div className="checkout-price-row"><div><span className="checkout-eyebrow">ONE-TIME PAYMENT</span><div className="big">{method === "razorpay" ? (razorpayCurrency === "INR" ? "₹831" : "$1.00")  : "$1.00"} <span style={{ fontSize: 14, fontWeight: 700 }}>{method === "razorpay" ? razorpayCurrency : "USD"}</span></div></div><span className="checkout-secure">✓ Secure checkout</span></div>
+              <p className="checkout-label">Choose your payment method</p>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                 <button type="button" className="payment-method payment-method-razorpay" aria-pressed={method === "razorpay"} onClick={() => { setRazorpayCurrency("USD"); setMethod("razorpay"); setMessage(""); }}>
-                  <span>Pay now</span>
+                  <span>Pay now <small> · Secure payment</small></span>
                 </button>
 
               </div>
               {method === "razorpay" && (
-                <div style={{ marginTop: 14 }}>
-                  <p style={{ fontWeight: 700, marginBottom: 8 }}>Choose your region</p>
+                <div className="checkout-region" style={{ marginTop: 18 }}>
+                  <p className="checkout-label" style={{ marginBottom: 10 }}>Choose your region</p>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                     <button
                       type="button"
@@ -137,10 +137,8 @@ export default function ProgramCheckout() {
                       <span>UPI · ₹831 INR</span>
                     </button>
                   </div>
-                  <p style={{ fontSize: 13, marginTop: 8, opacity: 0.8 }}>
-                    Global checkout is $1.00 USD. Eligible methods depend on your Razorpay account.
-                  </p>
-                  <button className="btn" type="button" disabled={busy} onClick={() => startRazorpay(razorpayCurrency)} style={{ width: "100%", marginTop: 14 }}>
+                  <p className="checkout-note">Global checkout is $1.00 USD. Available payment methods depend on your region and account.</p>
+                  <button className="btn" type="button" disabled={busy} onClick={() => startRazorpay(razorpayCurrency)} style={{ width: "100%", marginTop: 16 }}>
                     {busy ? "Please wait…" : "Continue to checkout"}
                   </button>
                 </div>
