@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     });
     const data = await response.json();
     const capture = data.purchase_units?.[0]?.payments?.captures?.[0];
-    if (!response.ok || data.status !== "COMPLETED" || capture?.amount?.currency_code !== "USD" || capture?.amount?.value !== "9.00") {
+    if (!response.ok || data.status !== "COMPLETED" || capture?.amount?.currency_code !== "USD" || capture?.amount?.value !== "1.00") {
       return NextResponse.json({ error: "PayPal payment could not be confirmed." }, { status: 400 });
     }
     return NextResponse.json({ verified: true, captureId: capture.id });
