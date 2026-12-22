@@ -16,7 +16,7 @@ export default function ProgramCheckout() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [method, setMethod] = useState<"razorpay" | "paypal" | null>(null);
-  const [razorpayCurrency, setRazorpayCurrency] = useState<"INR" | "USD">("INR");
+  const [razorpayCurrency, setRazorpayCurrency] = useState<"INR" | "USD">("USD");
   const [paypalReady, setPaypalReady] = useState(false);
   const [paypalButtonsRendered, setPaypalButtonsRendered] = useState(false);
   const [purchaseChecked, setPurchaseChecked] = useState(false);
