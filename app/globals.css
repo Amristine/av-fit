@@ -197,35 +197,3 @@ button,a{overflow-wrap:anywhere}
 #program .payment-method:hover{transform:translateY(-2px)}
 @media(max-width:520px){#program .payment-method{min-height:52px;font-size:.76rem;gap:7px}}
 
-
-/* OKIRO checkout refresh */
-#program .checkout-card{gap:16px;padding:clamp(22px,4vw,34px);border:1px solid color-mix(in srgb,var(--navy) 16%,transparent);border-radius:24px;background:var(--surface);box-shadow:0 18px 48px rgba(35,53,83,.12);overflow:hidden}
-#program .checkout-heading{display:flex;align-items:center;gap:14px}
-#program .checkout-mark{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:15px;background:var(--navy);color:var(--surface);font-size:1.25rem;font-weight:900;letter-spacing:-.06em}
-#program .checkout-eyebrow{display:block;margin-bottom:5px;color:var(--navy2);font-size:.66rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
-#program .checkout-heading h3{font-size:clamp(1.05rem,2.6vw,1.3rem);letter-spacing:-.025em}
-#program .checkout-description{padding-left:62px;color:var(--navy2);font-size:.94rem;line-height:1.55}
-#program .checkout-price-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:8px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-#program .checkout-price-row .big{font-size:clamp(2.5rem,7vw,3.35rem);line-height:1;letter-spacing:-.055em}
-#program .checkout-secure{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:var(--navy2);font-size:.75rem;font-weight:800;white-space:nowrap}
-#program .checkout-label{margin-top:5px;color:var(--navy);font-size:.92rem;font-weight:900}
-#program .payment-method-razorpay{min-height:64px;border:0;border-radius:14px;background:#176fe5;box-shadow:0 8px 18px rgba(23,111,229,.18);font-size:.95rem}
-#program .payment-method-razorpay small{font-size:.72rem;font-weight:600;opacity:.82}
-#program .payment-method[aria-pressed="true"]{outline:3px solid var(--navy);outline-offset:3px;transform:translateY(-1px)}
-#program .checkout-region{padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
-#program .checkout-region .payment-method{min-height:58px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--navy);font-size:.84rem}
-#program .checkout-region .payment-method[aria-pressed="true"]{border-color:var(--navy);background:var(--surface);box-shadow:inset 0 0 0 1px var(--navy);outline:2px solid var(--navy);outline-offset:1px}
-#program .checkout-note{margin-top:12px;color:var(--navy2);font-size:.78rem;line-height:1.5}
-#program .checkout-card .btn{min-height:56px;border:0;border-radius:14px;background:var(--navy);color:var(--surface);box-shadow:0 8px 18px rgba(35,53,83,.18);font-size:.86rem;letter-spacing:.05em}
-#program .checkout-card .btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(35,53,83,.2)}
-#program .checkout-card .btn:disabled{opacity:.65;cursor:wait}
-#program .checkout-card [role="status"]{padding:12px 14px;border-radius:12px;background:var(--bg);font-size:.86rem}
-@media(max-width:520px){
- #program .checkout-card{padding:22px 18px;border-radius:20px;gap:14px}
- #program .checkout-description{padding-left:0}
- #program .checkout-mark{width:42px;height:42px;border-radius:13px}
- #program .checkout-price-row{align-items:flex-end}
- #program .checkout-secure{padding:7px 9px;font-size:.67rem}
- #program .checkout-region{padding:14px}
- #program .checkout-region .payment-method{font-size:.74rem;padding:10px 6px}
-}
