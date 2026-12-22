@@ -112,7 +112,7 @@ export default function ProgramCheckout() {
               <p style={{ fontWeight: 800, marginTop: 8 }}>Choose your payment method</p>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                 <button type="button" className="payment-method payment-method-razorpay" aria-pressed={method === "razorpay"} onClick={() => { setRazorpayCurrency("USD"); setMethod("razorpay"); setMessage(""); }}>
-                  <span>Razorpay</span>
+                  <span>Pay now</span>
                 </button>
 
               </div>
@@ -141,7 +141,7 @@ export default function ProgramCheckout() {
                     Global checkout is $1.00 USD. Eligible methods depend on your Razorpay account.
                   </p>
                   <button className="btn" type="button" disabled={busy} onClick={() => startRazorpay(razorpayCurrency)} style={{ width: "100%", marginTop: 14 }}>
-                    {busy ? "Please wait…" : "Continue with Razorpay"}
+                    {busy ? "Please wait…" : "Continue to checkout"}
                   </button>
                 </div>
               )}
