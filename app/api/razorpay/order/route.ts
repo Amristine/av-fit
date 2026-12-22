@@ -4,7 +4,7 @@ export const runtime = "nodejs";
 
 const PRICES = {
   INR: 83100,
-  USD: 100,
+  USD: 900,
 } as const;
 
 type Currency = keyof typeof PRICES;
