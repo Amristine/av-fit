@@ -163,7 +163,7 @@ export default function ProgramCheckout() {
               <div className="big">{method === "razorpay" ? (razorpayCurrency === "INR" ? "₹831" : "$1.00")  : "$1.00"} <span style={{ fontSize: 14, fontWeight: 600 }}>{method === "razorpay" ? razorpayCurrency : "USD"}</span></div>
               <p style={{ fontWeight: 800, marginTop: 8 }}>Choose your payment method</p>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-                <button type="button" className="payment-method payment-method-razorpay" aria-pressed={method === "razorpay"} onClick={() => { setMethod("razorpay"); setMessage(""); }}>
+                <button type="button" className="payment-method payment-method-razorpay" aria-pressed={method === "razorpay"} onClick={() => { setRazorpayCurrency("INR"); setMethod("razorpay"); setMessage(""); }}>
                   <span>Razorpay</span>
                 </button>
                 <button type="button" className="payment-method payment-method-paypal" aria-pressed={method === "paypal"} onClick={() => { setPaypalButtonsRendered(false); setMethod("paypal"); setMessage(""); }}>
