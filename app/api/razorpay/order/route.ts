@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 const PRICES = {
-  INR: 83500,
+  INR: 83100,
   USD: 900,
 } as const;
 
