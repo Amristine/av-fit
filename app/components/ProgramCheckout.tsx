@@ -126,7 +126,7 @@ export default function ProgramCheckout() {
                       aria-pressed={razorpayCurrency === "USD"}
                       onClick={() => { setRazorpayCurrency("USD"); setMessage(""); }}
                     >
-                      <span>Global · $1.00 USD</span>
+                      <span>Global · $9.00 USD</span>
                     </button>
                     <button
                       type="button"
